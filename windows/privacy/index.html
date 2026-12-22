@@ -20,9 +20,9 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="lede">Mjudio for Windows does not collect your personal data. Everything you do in
-the app stays on your PC.</p>
-<p class="updated">Effective 22 October 2026</p>
+<p class="lede">Mjudio for Windows does not collect your personal data. Your music, images,
+lyrics and videos stay on your PC.</p>
+<p class="updated">Effective 22 December 2026</p>
 
 <div class="card">
   <p><strong>The short version.</strong> Mjudio has no user accounts, no servers and no
@@ -35,7 +35,7 @@ the app stays on your PC.</p>
 any other identifying information. There is no sign-up and no account.</p>
 
 <h2>2. Your media stays on your device</h2>
-<p>Mjudio is an offline application. The audio you import, the images and video you add, the
+<p>Editing and exporting work offline. The audio you import, the images and video you add, the
 lyrics you write and the videos you export are all read, processed and written locally on
 your PC. None of it is uploaded, transmitted or backed up to us or to anyone else.</p>
 <p>Mjudio only opens files you choose yourself, through a file picker or by dragging them
@@ -53,7 +53,8 @@ the recording off entirely in <strong>Settings</strong>, and deleting that folde
 <p>What it records is technical, not personal: that the app was opened; that a project was
 created and from which built-in template; that a layer of a given kind was added; that audio of
 a given length and file type was imported; and that an export started, finished or failed, with
-its resolution, frame rate, codec and elapsed time. It does not contain your audio, your images,
+its resolution, frame rate, codec and elapsed time. From version 1.2.0 it also records that the
+Premium window was opened, and that a plan was bought, tried or restored. It does not contain your audio, your images,
 your lyrics or any text you typed.</p>
 <p>One case is worth stating precisely rather than glossing over: when an export
 <em>fails</em>, the log records the error message the failure produced, and a Windows error
@@ -62,12 +63,22 @@ song was moved or a disk filled up. That line still never leaves your PC, and sw
 recording off in Settings stops it being written at all.</p>
 
 <h2>4. Network activity</h2>
-<p>Mjudio makes <strong>no network requests</strong> — not to us, and not to anyone else. There
-is no update checker, no telemetry endpoint, no online catalog and no advertising. The app is
-fully functional with no internet connection, and behaves identically whether or not you have
-one.</p>
-<p>Mjudio does contain one network feature, and it is <em>incoming</em>, local, and off until
-you switch it on: the optional automation API. When you enable it in Settings, Mjudio listens on
+<p>Mjudio sends nothing to us: there is no telemetry endpoint, no online catalog and no
+advertising. Versions before 1.1.0 make no network requests at all. Newer versions go online only
+for the following, and editing and exporting work without an internet connection.</p>
+<p><strong>Automatic lyric sync.</strong> When you first use it, Mjudio downloads a speech
+recognition model (about 190 MB) from Hugging Face (huggingface.co). As with any download, Hugging
+Face receives your IP address. Nothing about you, your music or your lyrics is sent. The
+recognition itself runs on your PC, and the model stays on your PC for later use. If you never use
+automatic lyric sync, nothing is downloaded.</p>
+<p><strong>The share panel.</strong> When you press a platform button, Mjudio copies the caption,
+opens that platform's page in your browser and shows the video file in File Explorer. Mjudio does
+not upload the video; what you do on that page falls under the platform's own privacy policy.</p>
+<p><strong>The Microsoft Store.</strong> From version 1.2.0, Mjudio asks the Microsoft Store on
+your PC for the Premium plans and prices, whether your account owns one, and when it got the app.
+See section 5.</p>
+<p>One more network feature is <em>incoming</em>, local, and off until you switch it on: the
+optional automation API. When you enable it in Settings, Mjudio listens on
 a port on <code>127.0.0.1</code> so that a script running on the same PC — or, from version
 1.0.4, an AI assistant connected through the Model Context Protocol — can drive the app.
 <code>127.0.0.1</code> is your own machine and nothing else — the listener is not reachable from
@@ -78,8 +89,14 @@ does next is up to it. An AI assistant may send those answers to its own online 
 that assistant's privacy policy, not this one. Connect only programs you trust.</p>
 
 <h2>5. Payments</h2>
-<p>There are none. Mjudio for Windows is free, with no in-app purchases and no subscription,
-so the app never handles payment details of any kind.</p>
+<p>From version 1.2.0, Mjudio Premium can be bought in the app. Microsoft handles the purchase
+through the Microsoft Store, under the
+<a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Privacy Statement</a>.
+Mjudio never sees your card or other payment details. The Store tells the app which plan you own
+and until when, and the app keeps that answer on your PC so that Premium also works offline. We see
+the sales reports Microsoft gives to developers; Mjudio itself sends us nothing about your
+purchase.</p>
+<p>Earlier versions sell nothing.</p>
 
 <h2>6. Data sharing</h2>
 <p>We do not sell, rent, trade or share your data, because we do not collect any.</p>
