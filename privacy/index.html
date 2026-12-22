@@ -21,30 +21,86 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="lede">Mjudio does not collect your personal data. Everything you do in the app stays
-on your device, whether that is a Mac, an iPhone or an iPad.</p>
-<p class="updated">Effective 10 September 2026</p>
+<p class="lede">Mjudio does not collect your personal data. Your work stays on your Mac, iPhone
+or iPad unless you choose to send a finished video somewhere, for example by connecting YouTube
+or TikTok to Auto Schedule.</p>
+<p class="updated">Effective 22 December 2026</p>
 
 <div class="card">
-  <p><strong>The short version.</strong> Mjudio has no user accounts, no servers and no
-  tracking. Your audio files, images, lyrics and finished videos never leave your device.
-  We cannot see them, because there is nowhere for them to go.</p>
+  <p><strong>The short version.</strong> Mjudio has no user accounts of its own, no servers and
+  no tracking. We never receive your audio files, images, lyrics or finished videos.</p>
+  <p><strong>The exception you control.</strong> Auto Schedule, an optional feature in version
+  2.4 and later, uploads finished videos from your device straight to your own YouTube or TikTok
+  account. It does nothing until you connect an account and set up a schedule.</p>
 </div>
 
 <h2>1. Information we collect</h2>
 <p><strong>None.</strong> Mjudio does not ask for your name, email address, phone number or
-any other identifying information. There is no sign-up and no account.</p>
+any other identifying information. There is no sign-up and no Mjudio account. If you connect
+YouTube or TikTok, the account details described in section 3 are kept on your device and are
+not sent to us.</p>
 
 <h2>2. Your media stays on your device</h2>
-<p>Mjudio is an offline application. The audio you import, the images and video you add, the
+<p>Editing and exporting work offline. The audio you import, the images and video you add, the
 lyrics you write and the videos you export are all read, processed and written locally on
-your Mac, iPhone or iPad. None of it is uploaded, transmitted or backed up to us or to anyone
-else.</p>
+your Mac, iPhone or iPad. None of it is uploaded, transmitted or backed up to us. It goes to
+someone else only when you send it: when you share a video yourself, or through Auto Schedule
+as described in the next section.</p>
 <p>Mjudio runs inside the App Sandbox on macOS and inside its own app container on iOS and
 iPadOS. It can only read files you explicitly choose through a file picker or drag into the
 app. It has no general access to your disk or your photo library.</p>
 
-<h2>3. Usage statistics stay on your device too</h2>
+<h2>3. Auto Schedule: uploads to YouTube and TikTok</h2>
+<p>Auto Schedule is optional and is available in version 2.4 and later. It builds videos from
+songs you queue and posts them to the YouTube or TikTok account you connect. You sign in on
+Google's or TikTok's own page or app, so Mjudio never sees your password.</p>
+
+<p><strong>What is sent, and to whom.</strong> Everything goes directly from your device to the
+platform you chose. We have no server in between and receive none of it.</p>
+<ul>
+  <li><strong>YouTube (Google):</strong> the finished video, its title and description, its
+  visibility and publishing time, and your "made for kids" and synthetic content answers.</li>
+  <li><strong>TikTok:</strong> the finished video, its caption, its visibility, your comment,
+  Duet and Stitch choices, and your commercial content answers. A TikTok video is sent only
+  after you confirm that post.</li>
+</ul>
+<p>As with any internet connection, the platform also sees your IP address.</p>
+
+<p><strong>What Mjudio reads from your account.</strong> From YouTube: your channel's name,
+picture and identifiers, and, if an upload was interrupted, your most recent uploads, to check
+whether the video arrived. From TikTok: your name, picture and account identifier, and the
+posting options and limits of your account. Mjudio uses this only to show which account is
+connected and to post your videos. It is never used for advertising, never sold and never
+passed to anyone else.</p>
+
+<p><strong>What is kept on your device.</strong></p>
+<ul>
+  <li>The access tokens that keep you signed in, in the system Keychain.</li>
+  <li>The account details above, until you disconnect.</li>
+  <li>A history of scheduled posts, including their titles and YouTube or TikTok identifiers,
+  for about 90 days. The videos built for those posts are normally deleted 7 days after posting
+  has finished. Posts still waiting for you are kept until they are dealt with.</li>
+</ul>
+
+<p><strong>How to stop.</strong> You can turn off a schedule or disconnect an account in Mjudio
+at any time. Disconnecting deletes the tokens and account details from your device and asks the
+platform to cancel Mjudio's access. The history stays until it expires. Please disconnect before
+deleting the app. You can also remove Mjudio's access yourself in your
+<a href="https://security.google.com/settings/security/permissions">Google security settings</a>
+or in the TikTok app's settings. Videos already posted stay on YouTube or TikTok until you delete
+them there.</p>
+
+<p><strong>The platforms' own rules.</strong> Mjudio uses YouTube API Services for YouTube
+uploads. What YouTube and TikTok do with your videos and account is governed by the
+<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, the
+<a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and TikTok's
+<a href="https://www.tiktok.com/legal/terms-of-service">Terms of Service</a> and
+<a href="https://www.tiktok.com/legal/privacy-policy">Privacy Policy</a>. Mjudio's use of
+information received from Google APIs adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services
+User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>4. Usage statistics stay on your device too</h2>
 <p>Mjudio records a small local diagnostic log — for example, that an export started, its
 resolution and frame rate, and how long it took. This log is written to a plain file inside
 the app's own private folder on your device.</p>
@@ -55,13 +111,15 @@ inspect it if you want to. You can turn the recording off entirely in
 <p>The log contains no personal information and no content from your projects — no file
 names, no file paths, no audio, no images and no lyrics.</p>
 
-<h2>4. Network activity</h2>
-<p>This version of Mjudio makes no network requests at all. The app is fully functional with
-no internet connection.</p>
+<h2>5. Network activity</h2>
+<p>Versions of Mjudio before 2.4 make no network requests at all. From version 2.4, the app
+connects to the internet only for Auto Schedule, and only to Google and TikTok: to sign you in,
+to show your account name and picture, and to upload and check your scheduled posts. Editing
+and exporting need no internet connection.</p>
 <p>Purchases are handled by Apple's StoreKit framework rather than by the app — see the next
 section.</p>
 
-<h2>5. Purchases and subscriptions</h2>
+<h2>6. Purchases and subscriptions</h2>
 <p>Mjudio offers optional paid upgrades. All payments are processed by <strong>Apple</strong>
 through the App Store using StoreKit. We never see, receive or store your payment details,
 credit card numbers or Apple Account credentials.</p>
@@ -69,22 +127,25 @@ credit card numbers or Apple Account credentials.</p>
 uses the yes-or-no answer to unlock premium features. Apple's handling of that transaction is
 governed by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
 
-<h2>6. Data sharing</h2>
-<p>We do not sell, rent, trade or share your data, because we do not collect any.</p>
+<h2>7. Data sharing</h2>
+<p>We do not sell, rent, trade or share your data, because we do not collect any. The only data
+Mjudio itself uploads is what Auto Schedule sends to YouTube or TikTok on your instructions
+(section 3).</p>
 <p>Mjudio contains no third-party advertising, no third-party analytics SDKs and no social
-media trackers.</p>
+media trackers. From version 2.4, the iPhone and iPad app includes TikTok's own software kit,
+used only when you sign in to TikTok or send it a video.</p>
 
-<h2>7. Children</h2>
+<h2>8. Children</h2>
 <p>Mjudio is suitable for general audiences and does not knowingly collect information from
 anyone, including children.</p>
 
-<h2>8. Changes to this policy</h2>
+<h2>9. Changes to this policy</h2>
 <p>If a future version of Mjudio adds a feature that requires transmitting data — for
 example an online template library — this policy will be updated before that version is
 released, and the effective date above will change. Continued use of a new version after such
 an update means you accept the revised policy.</p>
 
-<h2>9. Contact</h2>
+<h2>10. Contact</h2>
 <p>Questions about this policy, or about privacy in Mjudio:</p>
 <ul>
   <li>Email: <a href="mailto:sang89vh@icloud.com">sang89vh@icloud.com</a></li>
