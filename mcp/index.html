@@ -21,85 +21,107 @@
 </header>
 
 <h1>Mjudio for AI assistants</h1>
-<p class="lede">Mjudio speaks the Model Context Protocol. Point Claude, Cursor or VS Code at the
-copy of Mjudio running on your Mac and ask for a video: it picks a template, takes your song,
-writes the titles and lyrics, renders the file and hands it back.</p>
-<p class="updated">Updated 9 September 2026</p>
+<p class="lede">Ask Claude, Cursor or VS Code for a video, and let it work the copy of Mjudio
+running on your Mac: it picks a template, adds your song, writes the titles and lyrics, renders
+the file and saves it where you want.</p>
+<p class="updated">Updated 25 December 2026</p>
 
 <div class="card">
-  <p><strong>Everything stays on your Mac.</strong> The MCP endpoint is the same loopback
-  server the Automation API uses. It is <strong>off until you switch it on</strong> in
-  <strong>Mjudio ▸ Settings ▸ Automation</strong>, it answers only on <code>127.0.0.1</code>,
-  and every request carries a token that screen shows you. Your audio is never uploaded
-  anywhere: rendering happens on your own GPU.</p>
+  <p><strong>The work stays on your Mac.</strong> Mjudio reads your songs and renders the videos
+  on your own machine. The connection is <strong>off until you switch it on</strong>, answers
+  only on <code>127.0.0.1</code> (your own Mac), and needs a token that only you can see. What
+  you type to your assistant, and what Mjudio answers it, such as project names and lyrics, is
+  handled by that assistant under its own privacy policy.</p>
 </div>
 
 <div class="card">
   <p><strong>On Windows?</strong> Mjudio for Windows has its own MCP endpoint, from version 1.0.4
-  through the Microsoft Store, set up differently from what this page describes. See
+  through the Microsoft Store, with different tools and a different setup. See
   <a href="../windows/automation/">Automation and AI assistants on Windows</a>.</p>
 </div>
 
 <h2>On this page</h2>
 <ul>
-  <li><a href="#claude-desktop">1. Claude Desktop — one file to install</a></li>
-  <li><a href="#claude-code">2. Claude Code, Cursor and VS Code</a></li>
-  <li><a href="#folders">3. Letting an assistant reach your files</a></li>
-  <li><a href="#ask">4. What to ask for</a></li>
-  <li><a href="#tools">5. What the assistant can actually do</a></li>
-  <li><a href="#limits">6. Plans, limits and the watermark</a></li>
-  <li><a href="#trouble">7. When it does not connect</a></li>
-  <li><a href="#iphone">8. On iPhone and iPad</a></li>
+  <li><a href="#what">1. What MCP is, in one minute</a></li>
+  <li><a href="#setup">2. Set it up</a>:
+      <a href="#claude-desktop">Claude Desktop</a>,
+      <a href="#claude-code">Claude Code, Cursor and VS Code</a></li>
+  <li><a href="#folders">3. Share a folder</a></li>
+  <li><a href="#first-video">4. Your first video</a></li>
+  <li><a href="#ask">5. What to ask for</a></li>
+  <li><a href="#good-to-know">6. Four things worth knowing</a></li>
+  <li><a href="#limits">7. Free and Premium</a></li>
+  <li><a href="#tools">8. Every tool</a></li>
+  <li><a href="#safety">9. Staying in control</a></li>
+  <li><a href="#trouble">10. When it does not work</a></li>
+  <li><a href="#iphone">11. On iPhone and iPad</a></li>
 </ul>
 
-<h2 id="claude-desktop">1. Claude Desktop — one file to install</h2>
+<h2 id="what">1. What MCP is, in one minute</h2>
 
-<p>Claude Desktop will not connect to a plain <code>http://</code> address, even a local one,
-so Mjudio ships a small extension that bridges the gap. Download it, double-click it, and
-Claude Desktop installs it:</p>
+<p>An AI assistant can write text on its own, but it cannot press buttons in your apps. The
+<a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) is a standard way for
+an app to offer it a list of <strong>tools</strong>: small, named actions such as "create a
+project" or "export a video". You ask in plain words, and the assistant decides which tools to
+use.</p>
 
-<ul>
-  <li><a href="../downloads/Mjudio.mcpb">Mjudio.mcpb</a> — the Claude Desktop extension</li>
-</ul>
+<pre><code>You  →  assistant  →  Mjudio on your Mac  →  a video file in your folder</code></pre>
 
-<p>Then, before you ask for anything:</p>
+<p>Mjudio offers the same actions in two ways. They follow the same rules, so choose by how you
+like to work:</p>
+
+<div class="tablewrap">
+<table>
+  <tr><th></th><th>AI assistant (MCP)</th><th>Script (REST API)</th></tr>
+  <tr><td>You write</td><td>A request in plain words</td><td>A shell or Python script</td></tr>
+  <tr><td>Good for</td><td>One song, trying looks, "do what I mean"</td><td>The same job for many songs, every time alike</td></tr>
+  <tr><td>Programming</td><td>None</td><td>A little</td></tr>
+  <tr><td>Start here</td><td>This page</td><td><a href="../tutorial/">Automation API</a></td></tr>
+</table>
+</div>
+
+<h2 id="setup">2. Set it up</h2>
+
+<p>Whichever assistant you use, first switch the connection on:</p>
 
 <ol>
   <li>Open <strong>Mjudio</strong> and leave it running.</li>
-  <li>In <strong>Mjudio ▸ Settings ▸ Automation</strong>, switch the local API on.</li>
-  <li>Start a new conversation in Claude Desktop. Mjudio's tools appear in the tool list.</li>
+  <li>Go to <strong>Mjudio ▸ Settings ▸ Automation</strong> and switch on <strong>Enable the
+      local REST API</strong>. The one switch covers scripts and assistants.</li>
+  <li>The <strong>Status</strong> row shows an address, normally
+      <code>http://127.0.0.1:8787</code>.</li>
 </ol>
 
-<p>The extension asks for an address and a token, and both can be left blank: it reads them
-from Mjudio's own configuration file. Fill them in only if you changed the port.</p>
+<h3 id="claude-desktop">Claude Desktop: one file to install</h3>
 
-<h2 id="claude-code">2. Claude Code, Cursor and VS Code</h2>
+<p>Claude Desktop does not connect to a plain <code>http://</code> address, even a local one, so
+Mjudio has a small extension that passes messages between the two.</p>
 
-<p>These connect to the address directly, so there is nothing to install. In
-<strong>Mjudio ▸ Settings ▸ Automation ▸ Agents</strong>, press <strong>Copy setup</strong>
-and pick your client. That puts a ready-made snippet on the clipboard with your own port and
-token already filled in.</p>
+<ol>
+  <li>Download <a href="../downloads/Mjudio.mcpb">Mjudio.mcpb</a> and double-click it. Claude
+      Desktop asks whether to install it.</li>
+  <li>It asks for an address and a token. Leave both blank: it reads them from Mjudio. Fill them
+      in only if it cannot connect.</li>
+  <li>Start a new conversation.</li>
+</ol>
 
-<p><strong>Claude Code</strong> — paste the command into a terminal:</p>
+<h3 id="claude-code">Claude Code, Cursor and VS Code</h3>
+
+<p>These connect directly, so there is nothing to install. In <strong>Settings ▸ Automation ▸
+Agents</strong>, open <strong>Copy setup</strong>. What it copies already has your address and
+token in it.</p>
+
+<p><strong>Claude Code</strong>: choose <strong>Claude Code command</strong> and paste it into a
+terminal:</p>
 
 <pre><code>claude mcp add --transport http mjudio http://127.0.0.1:8787/mcp \
   --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
 
-<p><strong>Cursor</strong> — paste into <code>~/.cursor/mcp.json</code>:</p>
+<p><strong>Cursor</strong>: choose <strong>JSON configuration</strong> and paste it into
+<code>~/.cursor/mcp.json</code>:</p>
 
 <pre><code>{
   "mcpServers": {
-    "mjudio": {
-      "url": "http://127.0.0.1:8787/mcp",
-      "headers": { "Authorization": "Bearer YOUR_TOKEN" }
-    }
-  }
-}</code></pre>
-
-<p><strong>VS Code</strong> — paste into <code>.vscode/mcp.json</code> in your workspace:</p>
-
-<pre><code>{
-  "servers": {
     "mjudio": {
       "type": "http",
       "url": "http://127.0.0.1:8787/mcp",
@@ -108,89 +130,228 @@ token already filled in.</p>
   }
 }</code></pre>
 
-<p>Your token changes whenever you press <strong>Regenerate</strong> on the Automation screen.
-If a client suddenly reports 401, copy the setup again.</p>
+<p><strong>VS Code</strong>: use the same text in <code>.vscode/mcp.json</code>, but change the
+word <code>mcpServers</code> to <code>servers</code>.</p>
+
+<h3>Check that it works</h3>
+
+<p>Ask: <strong>"What can Mjudio do on my plan right now?"</strong> The assistant should answer
+with your plan, the exports you have left today and the largest video size. If it does not, see
+<a href="#trouble">section 10</a>.</p>
+
+<h2 id="folders">3. Share a folder</h2>
+
+<p>Mjudio can open only the files you hand to it. That is a macOS security rule, so an assistant
+cannot simply name any file on your disk.</p>
+
+<p>In <strong>Settings ▸ Automation ▸ Shared folders</strong>, press <strong>Share a
+folder…</strong> and pick one. The assistant can then use files <strong>inside that folder and
+nowhere else</strong>, and save finished videos there. One folder for songs, covers and finished
+videos is enough to start with. <strong>Remove</strong> takes the access away again.</p>
+
+<p>With the Claude Desktop extension, the assistant can also send a song, a picture or a
+background video from outside the shared folders. It still needs a shared folder to save the
+finished video.</p>
+
+<h2 id="first-video">4. Your first video</h2>
+
+<p>Put a song in the folder you shared, for example <code>~/Music/Mjudio/night-drive.mp3</code>,
+and ask:</p>
+
+<div class="card">
+  <p>Make a vertical video from <code>~/Music/Mjudio/night-drive.mp3</code> in a lo-fi style. The
+  title is Night Drive, by Lan. Save it in the same folder.</p>
+</div>
+
+<p>You should see the assistant work through these steps:</p>
+
+<ol>
+  <li>It checks your plan and the list of templates, and picks one that fits.</li>
+  <li>It creates a project and adds the song. This takes a few seconds, because Mjudio listens to
+      the whole track so that the visualizer can follow it.</li>
+  <li>It writes the title and the artist.</li>
+  <li>It starts the export, and looks at it now and then until it is finished.</li>
+  <li>It saves the video in your folder and tells you the size, and whether it has a
+      watermark.</li>
+</ol>
+
+<p>Then change something: "Try a brighter template", "Start at 0:45", "Add a bass glow". The
+project is an ordinary one: it is on Mjudio's Home screen, where you can open it and carry on by
+hand.</p>
+
+<h2 id="ask">5. What to ask for</h2>
+
+<p>Name the song, say what you want to end up with, and say where to save it. Items marked
+<strong>2.4</strong> need Mjudio 2.4 or later.</p>
+
+<h3>Lyrics</h3>
+<ul>
+  <li>"Here are the lyrics. Time them to the song and tell me which lines to check." Timing
+      happens on your Mac and needs macOS 26.</li>
+  <li><strong>2.4</strong> "These lyrics are from Suno. Take out the tags, keep the names of the
+      parts, and time them."</li>
+</ul>
+
+<h3>The look</h3>
+<ul>
+  <li><strong>2.4</strong> "Use <code>rain.mp4</code> and <code>city.mp4</code> as the
+      background."</li>
+  <li><strong>2.4</strong> "Add a soft bass glow, a little motion blur and a second colour,
+      #00E5FF."</li>
+  <li><strong>2.4</strong> "Make the cover zoom slowly, and set Music Boost to Electro
+      Pop."</li>
+  <li><strong>2.4</strong> "Save this look as a Brand Kit called Lan, with
+      <code>logo.png</code>, and use it for new projects."</li>
+</ul>
+
+<h3>Short videos</h3>
+<ul>
+  <li><strong>2.4</strong> "Find the chorus and make a Hook Clip of it." A Hook Clip is a vertical
+      cut of 15 to 30 seconds.</li>
+  <li><strong>2.4</strong> "Make a 5-second Spotify Canvas from the cover."</li>
+  <li><strong>2.4</strong> "Make a 9:16 copy of the video you just exported, and give me the
+      caption."</li>
+  <li><strong>2.4</strong> "Quick Post this song." That exports the whole song with your Quick
+      Post template. It does not post anything.</li>
+</ul>
+
+<h3>A release or an album</h3>
+<ul>
+  <li><strong>2.4</strong> "Make the Release Kit for this song. What is missing?" The kit holds
+      16:9 and 9:16 lyric videos, a Spotify Canvas and Apple Music motion art.</li>
+  <li>"This is a two-hour mix. Turn this track list into chapters, and give them back to me the
+      way YouTube wants them."</li>
+  <li><strong>2.4</strong> "Export a Hook Clip and a Canvas for every song on this album except
+      track 3, and save them all in my folder."</li>
+</ul>
+
+<h3>Auto Schedule</h3>
+<ul>
+  <li><strong>2.4</strong> "What will Mjudio post next, and did yesterday's video go out?" An
+      assistant can read the schedule but not change it.</li>
+</ul>
+
+<h2 id="good-to-know">6. Four things worth knowing</h2>
+
+<ul>
+  <li><strong>Close the project first.</strong> While a project is open in Mjudio's editor, an
+      assistant can read it but not change it, because the editor would save over the
+      change.</li>
+  <li><strong>Exports take time.</strong> The assistant starts one and checks on it. You can keep
+      talking, and you can stop it: "Cancel the export".</li>
+  <li><strong>Some exports make several files.</strong> Hook Clips, the Release Kit and an album
+      export are one <em>run</em> of many files. If a run stops halfway, ask the assistant to
+      continue it: finished files are kept.</li>
+  <li><strong>Ask for the saved file.</strong> A finished export is first kept inside Mjudio. It
+      reaches your folder when the assistant saves it.</li>
+</ul>
+
+<h2 id="limits">7. Free and Premium</h2>
+
+<p>An assistant gets exactly the plan you have, because it uses the same checks as the buttons in
+the app. Asking for "4K without the watermark" does not change that. On the free plan you can
+still <em>set up</em> most of what is below, and the limits apply when you export. Premium
+templates and applying a Brand Kit are refused straight away.</p>
+
+<div class="tablewrap">
+<table>
+  <tr><th></th><th>Free</th><th>Premium</th></tr>
+  <tr><td>Ordinary export, Quick Post</td><td>720p with a watermark, 3 a day</td><td>Up to 4K, no watermark, no daily limit</td></tr>
+  <tr><td>Hook Clips</td><td>One at a time, 720p with a watermark; each counts as one of the day's exports</td><td>Several at once, up to 4K</td></tr>
+  <tr><td>Spotify Canvas</td><td>One a month, no watermark</td><td>No limit</td></tr>
+  <tr><td>9:16 copy of an export</td><td>Yes, not counted</td><td>Yes</td></tr>
+  <tr><td>Release Kit, album export</td><td>—</td><td>Yes</td></tr>
+  <tr><td>Background videos</td><td>One clip</td><td>Up to 10</td></tr>
+  <tr><td>Music Boost</td><td>Electro Pop</td><td>All six styles</td></tr>
+  <tr><td>Moving cover</td><td>Slow zoom</td><td>Also particles and beat light</td></tr>
+  <tr><td>Bass glow, motion blur, extra colours</td><td>Try them, not export</td><td>Yes</td></tr>
+  <tr><td>Brand Kits</td><td>Make one</td><td>Make five, and apply them</td></tr>
+</table>
+</div>
+
+<p>These are the values Mjudio ships with today and they may change. "What can Mjudio do on my
+plan?" always gives the current ones.</p>
+
+<h2 id="tools">8. Every tool</h2>
+
+<p>You never need these names, because the assistant picks the tools. They are here so that you
+can recognise what it asks permission for. All of them start with <code>mjudio_</code>. The rows
+marked <strong>2.4</strong> need that version.</p>
+
+<div class="tablewrap">
+<table>
+  <tr><th>Area</th><th>Tools</th></tr>
+  <tr><td>Plan and templates</td><td><code>status</code>, <code>list_templates</code></td></tr>
+  <tr><td>Projects</td><td><code>list_projects</code>, <code>get_project</code>, <code>create_project</code>, <code>update_project</code>, <code>delete_project</code></td></tr>
+  <tr><td>Song, picture, words</td><td><code>set_audio</code>, <code>set_artwork</code>, <code>set_titles</code>, <code>set_lyrics</code>, <code>auto_sync_lyrics</code>, <code>get_lyrics</code>, <code>set_chapters</code>, <code>get_chapters</code></td></tr>
+  <tr><td>Export</td><td><code>export</code>, <code>export_status</code>, <code>list_exports</code>, <code>save_export</code>, <code>cancel_export</code></td></tr>
+  <tr><td>Look <strong>2.4</strong></td><td><code>add_background_video</code>, <code>move_background_video</code>, <code>remove_background_video</code>, <code>set_visualizer_effects</code></td></tr>
+  <tr><td>Hook Clips <strong>2.4</strong></td><td><code>get_hook_clips</code>, <code>set_hook_clip</code>, <code>delete_hook_clip</code>, <code>export_hook_clips</code></td></tr>
+  <tr><td>Spotify Canvas <strong>2.4</strong></td><td><code>get_canvas</code>, <code>set_canvas</code>, <code>export_canvas</code></td></tr>
+  <tr><td>Release Kit <strong>2.4</strong></td><td><code>get_release_kit</code>, <code>set_release_kit</code>, <code>export_release_kit</code></td></tr>
+  <tr><td>Album export <strong>2.4</strong></td><td><code>get_batch</code>, <code>set_batch</code>, <code>export_batch</code></td></tr>
+  <tr><td>Runs of several files <strong>2.4</strong></td><td><code>run_status</code>, <code>continue_run</code>, <code>cancel_run</code></td></tr>
+  <tr><td>Quick Post and sharing <strong>2.4</strong></td><td><code>quick_post</code>, <code>quick_post_settings</code>, <code>export_vertical_copy</code>, <code>get_share_caption</code></td></tr>
+  <tr><td>Brand Kits <strong>2.4</strong></td><td><code>list_brand_kits</code>, <code>save_brand_kit</code>, <code>set_brand_logo</code>, <code>apply_brand_kit</code>, <code>delete_brand_kit</code></td></tr>
+  <tr><td>Auto Schedule <strong>2.4</strong></td><td><code>schedule_status</code> (read only)</td></tr>
+  <tr><td>Claude Desktop extension only</td><td><code>upload</code>: sends a song, a picture or a background video from outside the shared folders</td></tr>
+</table>
+</div>
+
+<h2 id="safety">9. Staying in control</h2>
+
+<ul>
+  <li><strong>Deleting is marked as deleting.</strong> Tools that delete or cancel something say
+      so, and a well-behaved assistant asks you first. Prefer one that asks.</li>
+  <li><strong>It cannot publish.</strong> An assistant cannot post to YouTube or TikTok through
+      Mjudio, turn Auto Schedule on, or buy anything.</li>
+  <li><strong>Share a small folder</strong>, not your whole home folder. An assistant can be
+      misled by something it reads, such as a web page.</li>
+  <li><strong>The token is a key.</strong> The text from <strong>Copy setup</strong> contains it,
+      so do not post it anywhere. If it got out, press <strong>Regenerate</strong> and copy the
+      setup again.</li>
+  <li><strong>Switch it off</strong> in Settings when you do not need it. That stops everything on
+      this page.</li>
+</ul>
+
+<h2 id="trouble">10. When it does not work</h2>
+
+<div class="tablewrap">
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>"Mjudio is not answering", or the connection is refused</td><td>Open Mjudio, and check that the switch in Settings ▸ Automation is on.</td></tr>
+  <tr><td>401, or "refused the access token"</td><td>The token was regenerated. Copy the setup again.</td></tr>
+  <tr><td>The tools do not appear</td><td>Start a new conversation. If that does not help, quit and reopen the assistant.</td></tr>
+  <tr><td>The assistant does not know a tool from this page</td><td>Update Mjudio: the 2.4 tools come with the app, not with the assistant.</td></tr>
+  <tr><td>"is not inside a folder shared with automation"</td><td>Share the folder, or move the file into one you shared.</td></tr>
+  <tr><td>"open in an editor window"</td><td>Close that project in Mjudio, then ask again.</td></tr>
+  <tr><td>"needs a Premium plan"</td><td>The message names the part. Leave it out, or upgrade. Nothing was used up.</td></tr>
+  <tr><td>"has no timed lyrics"</td><td>Hook Clips and lyric videos need to know when each line is sung. Ask the assistant to time the lyrics, or give it an <code>.lrc</code> or <code>.srt</code> file.</td></tr>
+  <tr><td>"Automatic lyric sync needs macOS 26"</td><td>Tap the lyrics in time in the app instead, or use a timed lyric file.</td></tr>
+  <tr><td>"Batch exporting …"</td><td>An album export is running. Nothing else can start until it ends.</td></tr>
+</table>
+</div>
+
+<p>Settings ▸ Automation also shows how many requests Mjudio has answered, and the last one. If
+the number does not move when you ask for something, the assistant is not reaching Mjudio.</p>
 
 <h3>Reaching Mjudio from another machine</h3>
 
-<p>Mjudio binds loopback and nothing else, on purpose. If you genuinely need an assistant on
-another machine to reach it, tunnel to it over SSH rather than exposing the port:</p>
+<p>Mjudio answers only on your own Mac, on purpose. If you need an assistant on another machine
+to reach it, use an SSH tunnel rather than opening a port:</p>
 
 <pre><code>ssh -N -L 8787:127.0.0.1:8787 you@your-mac.local</code></pre>
 
-<p>The assistant then connects to <code>http://127.0.0.1:8787/mcp</code> on <em>its</em> side,
-and the traffic is carried by SSH. Nothing about Mjudio's own binding changes.</p>
+<p>The assistant then connects to <code>http://127.0.0.1:8787/mcp</code> on <em>its</em>
+side.</p>
 
-<h2 id="folders">3. Letting an assistant reach your files</h2>
+<h2 id="iphone">11. On iPhone and iPad</h2>
 
-<p>Mjudio is sandboxed: it can open the files you pick and no others. That is why an assistant
-cannot simply name a path on your disk and have Mjudio read it.</p>
+<p>AI assistants cannot connect to Mjudio on iPhone or iPad. The connection reaches only the
+device it runs on, and iOS pauses Mjudio as soon as you switch to another app.</p>
 
-<p>To hand over a folder, open <strong>Settings ▸ Automation ▸ Shared folders</strong>, press
-<strong>Add</strong> and pick it. From then on an assistant may name files
-<strong>inside that folder and nowhere else</strong>, and it is where finished exports can be
-saved. Remove a folder on the same screen and the access goes with it.</p>
-
-<p>If you are using the Claude Desktop extension, a file outside every shared folder can still
-be sent: the extension reads it and uploads the bytes. Shared folders are what make large files
-and finished exports practical.</p>
-
-<h2 id="ask">4. What to ask for</h2>
-
-<p>Plain requests work. Some that do what you would expect:</p>
-
-<ul>
-  <li>"Make a lyric video from <code>~/Music/night-drive.m4a</code> using a lo-fi template,
-      title it Night Drive by Test Artist, then export it at 1080p."</li>
-  <li>"Here are the lyrics — sync them to the song and show me the timings."</li>
-  <li>"This is a two-hour DJ mix. Here is the tracklist from the description box: turn it into
-      chapters and add the now-playing card."</li>
-  <li>"Export it and save the file to my Videos folder."</li>
-  <li>"Give me the chapter list in the format YouTube wants."</li>
-</ul>
-
-<h2 id="tools">5. What the assistant can actually do</h2>
-
-<table>
-  <tr><th>Area</th><th>What it covers</th></tr>
-  <tr><td>Projects</td><td>List, read, create, rename, change the shape, delete</td></tr>
-  <tr><td>Templates</td><td>List them, filter by category, apply one</td></tr>
-  <tr><td>Media</td><td>Attach a song, attach cover art, trim and fade</td></tr>
-  <tr><td>Text</td><td>Set the title and artist, add lyrics as plain text, .lrc or .srt</td></tr>
-  <tr><td>Chapters</td><td>Turn a pasted tracklist into chapters and a now-playing card</td></tr>
-  <tr><td>Export</td><td>Queue a render, poll it, list finished ones, save one to a shared folder</td></tr>
-</table>
-
-<p>Deleting a project is marked destructive, so a well-behaved client asks you first. Nothing
-an assistant does bypasses the app: it is the same code the buttons run.</p>
-
-<h2 id="limits">6. Plans, limits and the watermark</h2>
-
-<p>An assistant gets exactly the plan you have. On the free plan a request for 4K comes back
-at 720p with a watermark, premium templates are refused, and the daily export allowance
-applies. Asking an assistant to "export in 4K without the watermark" does not change that —
-it is the same check the export sheet makes.</p>
-
-<h2 id="trouble">7. When it does not connect</h2>
-
-<table>
-  <tr><th>What you see</th><th>What it means</th></tr>
-  <tr><td>"Mjudio is not answering"</td><td>Mjudio is not running, or Automation is still off in Settings.</td></tr>
-  <tr><td>401, or "refused the access token"</td><td>The token has been regenerated. Copy the setup again.</td></tr>
-  <tr><td>"is not inside a shared folder"</td><td>Add that folder under Settings ▸ Automation ▸ Shared folders.</td></tr>
-  <tr><td>"open in an editor window"</td><td>The project is open in Mjudio and its autosave would overwrite the change. Close the window.</td></tr>
-  <tr><td>The tools never appear in Claude Desktop</td><td>Quit and reopen Claude Desktop after installing the extension.</td></tr>
-</table>
-
-<h2 id="iphone">8. On iPhone and iPad</h2>
-
-<p>There is no assistant connection on iOS, and it would not be honest to imply otherwise. The
-server binds loopback, which on a phone means <em>that phone</em> — nothing on your Mac or your
-network can reach it — and iOS suspends the app the moment you switch away from it.</p>
-
-<p>What does work on iOS is the <strong>Shortcuts</strong> app. Mjudio's actions appear there:
-create a video from a song, add lyrics, export. Those run on the device, and Siri can trigger
-them.</p>
+<p>Use the <strong>Shortcuts</strong> app instead. Mjudio's actions are there: create a video from
+a song, add lyrics, export a video. They run on the device, and Siri can start them.</p>
 
 <h2>Still stuck?</h2>
 

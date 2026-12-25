@@ -17,7 +17,8 @@ Legal and support pages for the [Mjudio](https://sang89vh.github.io/mjudio/) mac
 The first three URLs are referenced from inside the app (the paywall, Settings and the Help
 menu) and are the ones App Review checks. The tutorial documents the loopback automation
 API (`docs/AUTOMATION-API.md` in the app repo is its source) and nothing links to it from
-the app yet. Each page is a directory with an `index.html` so the extensionless URL
+the app yet. `mcp/` is the guide for AI assistants; the Claude Desktop extension links to it.
+Its plan table and tool list, and the values table in the tutorial, have to follow the app. Each page is a directory with an `index.html` so the extensionless URL
 resolves; keep that structure if you add pages.
 
 The Windows app's pages live under `windows/`; its Microsoft Store listing links to

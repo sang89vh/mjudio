@@ -23,20 +23,22 @@
 <h1>Automation API</h1>
 <p class="lede">Drive Mjudio from a script: create a project from a template, give it a song,
 set the title, render the video and fetch the file back — without touching the app window.</p>
-<p class="updated">Updated 26 August 2026</p>
+<p class="updated">Updated 25 December 2026</p>
 
 <div class="card">
   <p><strong>Where it lives.</strong> The API is a small REST server that runs
   <em>inside</em> Mjudio, on your own machine, and answers only on
-  <code>127.0.0.1</code>. It is <strong>off until you switch it on</strong> in
+  <code>127.0.0.1</code>, which is your own Mac. It is <strong>off until you switch it on</strong> in
   <strong>Mjudio ▸ Settings ▸ Automation</strong>, and every request has to carry a token that
   the same screen shows you. Nothing outside your Mac can reach it — not a web page, not
   another machine on your network.</p>
 </div>
 
 <div class="card">
-  <p><strong>On Windows?</strong> The same API runs in Mjudio for Windows, with its own file
-  locations and no plan limits. See
+  <p><strong>Rather not write a script?</strong> An AI assistant can do all of this from a plain
+  request. See <a href="../mcp/">AI assistants</a>.</p>
+  <p><strong>On Windows?</strong> The API runs in Mjudio for Windows too, with its own file
+  locations and without the parts marked <strong>2.4</strong> here. See
   <a href="../windows/automation/">Automation and AI assistants on Windows</a>.</p>
   <p><a href="https://github.com/sang89vh/auto-eliza-m">auto-eliza-m</a> is a free, open-source
   pipeline built on this API: it turns seed songs into long-form music videos on YouTube.</p>
@@ -44,23 +46,51 @@ set the title, render the video and fetch the file back — without touching the
 
 <h2>On this page</h2>
 <ul>
+  <li><a href="#rest">REST in one minute</a></li>
   <li><a href="#turn-it-on">1. Turn it on</a></li>
   <li><a href="#connect">2. Find the address and the token</a></li>
   <li><a href="#first-call">3. Your first call</a></li>
   <li><a href="#walkthrough">4. A whole video, step by step</a></li>
   <li><a href="#bash">5. The same thing as one shell script</a></li>
   <li><a href="#python">6. A Python client for batch work</a></li>
-  <li><a href="#reference">7. Endpoint reference</a></li>
-  <li><a href="#errors">8. When something goes wrong</a></li>
-  <li><a href="#limits">9. Plans, limits and the watermark</a></li>
-  <li><a href="#boundaries">10. What it deliberately will not do</a></li>
-  <li><a href="#iphone">11. On iPhone and iPad</a></li>
+  <li><a href="#more">7. Beyond one video: clips, Canvas, Release Kit, albums</a></li>
+  <li><a href="#look">8. Changing the look</a></li>
+  <li><a href="#reference">9. Endpoint reference</a></li>
+  <li><a href="#errors">10. When something goes wrong</a></li>
+  <li><a href="#limits">11. Plans, limits and the watermark</a></li>
+  <li><a href="#boundaries">12. What it deliberately will not do</a></li>
+  <li><a href="#iphone">13. On iPhone and iPad</a></li>
 </ul>
+
+<h2 id="rest">REST in one minute</h2>
+
+<p>If you have used a REST API before, skip this. A script talks to Mjudio the way a browser
+talks to a website: it sends a <strong>request</strong> to an address and gets an
+<strong>answer</strong> back. Each request has four parts:</p>
+
+<div class="tablewrap">
+<table>
+  <tr><th>Part</th><th>Example</th><th>Meaning</th></tr>
+  <tr><td>Method</td><td><code>POST</code></td><td>What to do. <code>GET</code> reads, <code>POST</code> makes something new or starts it, <code>PATCH</code> changes some fields, <code>PUT</code> sends a file, <code>DELETE</code> removes</td></tr>
+  <tr><td>Address</td><td><code>/v1/projects</code></td><td>What to do it to. <code>{id}</code> on this page stands for an id you got from an earlier answer</td></tr>
+  <tr><td>Header</td><td><code>Authorization: Bearer …</code></td><td>Your token, which proves the request is yours</td></tr>
+  <tr><td>Body</td><td><code>{"name": "Night Drive"}</code></td><td>The details, as JSON, or the bytes of a file</td></tr>
+</table>
+</div>
+
+<p>The answer has a number and usually a JSON body. A number starting with 2 means it worked,
+one starting with 4 means Mjudio refused and the body says why. Names ending in <code>?</code> on
+this page are optional.</p>
+
+<p>The examples use <code>curl</code>, a command that sends requests and is already on your Mac.
+You can paste them into Terminal. <code>-d</code> gives the body and makes the request a
+<code>POST</code>. When there is nothing to send, keep an empty one, <code>-d ''</code>: without it
+<code>curl</code> leaves out the length of the body, and Mjudio answers <code>411</code>.</p>
 
 <h2 id="turn-it-on">1. Turn it on</h2>
 
-<p>Open <strong>Mjudio ▸ Settings ▸ Automation</strong> and switch <strong>Enable local
-automation API</strong> on. The <strong>Status</strong> row then shows the address the server is
+<p>Open <strong>Mjudio ▸ Settings ▸ Automation</strong> and switch <strong>Enable the
+local REST API</strong> on. The <strong>Status</strong> row then shows the address the server is
 listening on:</p>
 
 <pre><code>http://127.0.0.1:8787</code></pre>
@@ -126,8 +156,8 @@ your plan allows:</p>
 <pre><code>{
   "status": "ok",
   "app": "Mjudio",
-  "version": "1.0",
-  "build": "20260826.091204",
+  "version": "2.4",
+  "build": "20261223.091204",
   "apiVersion": 1,
   "plan": "free",
   "rendererAvailable": true,
@@ -136,13 +166,15 @@ your plan allows:</p>
   "maxResolution": "p720",
   "addsWatermark": true,
   "pendingExports": 0,
+  "remainingFreeCanvasesThisMonth": 1,
   "openInEditor": []
 }</code></pre>
 
-<p>Read those last six fields before you build anything on top: they are the difference
+<p>Read <code>plan</code>, <code>maxResolution</code>, <code>addsWatermark</code> and the two
+<code>remaining…</code> counters before you build anything on top: they are the difference
 between a script that renders what you asked for and one that quietly renders something
 smaller. <code>openInEditor</code> lists the projects an editor window currently holds —
-writes to those are refused, which is the next section's subject.</p>
+changes to those are refused, as explained next.</p>
 
 <h3>The one rule that surprises people</h3>
 
@@ -173,8 +205,9 @@ List them with <code>GET /v1/templates</code>, which returns an <code>id</code>,
   -d '{"name":"Night Drive","templateID":"lofi-dusk","aspectRatio":"portrait9x16"}' \
   "$BASE/v1/projects"</code></pre>
 
-<p><code>201</code> comes back with the whole project, including the layers the template
-created and their ids — you need one of those in step 4. <code>aspectRatio</code> is
+<p><code>201</code> comes back with the whole project, including its <code>id</code> (written
+<code>$PID</code> below) and the layers the template created with their ids — you need one of
+those in step 4. <code>aspectRatio</code> is
 <code>landscape16x9</code>, <code>portrait9x16</code> or <code>square1x1</code>, and an
 explicit value wins over the template's own design ratio: every coordinate in a Mjudio project
 is stored as a fraction of the canvas, so a landscape template <em>rescales</em> into a
@@ -223,6 +256,18 @@ one line per line:</p>
 
 <pre><code>curl -s -X POST -H "$AUTH" --data-binary @lyrics.lrc \
   "$BASE/v1/projects/$PID/lyrics?format=lrc"</code></pre>
+
+<p>Plain text has no times yet. On macOS 26 or later Mjudio can listen to the song and time the
+lines itself. The answer marks lines worth checking with <code>needsCheck</code>. The first use
+of a language downloads its speech model from Apple:</p>
+
+<pre><code>curl -s -X POST -H "$AUTH" --data-binary @lyrics.txt \
+  "$BASE/v1/projects/$PID/lyrics?format=txt"
+curl -s -d '' -H "$AUTH" "$BASE/v1/projects/$PID/lyrics/autosync"</code></pre>
+
+<p><strong>2.4</strong> For lyrics copied from Suno or Udio, use
+<code>?format=txt&amp;clean=true</code>. Tags such as <code>[Chorus]</code> are taken out and kept
+as names of the song's parts.</p>
 
 <p>And artwork becomes the full-canvas backdrop, replacing whatever was there:</p>
 
@@ -422,16 +467,195 @@ if __name__ == "__main__":
         app.download(job["id"], pathlib.Path(f"{track.stem}.mp4"))
         print("rendered", track.stem)</code></pre>
 
-<h2 id="reference">7. Endpoint reference</h2>
+<h2 id="more">7. Beyond one video: clips, Canvas, Release Kit, albums</h2>
 
-<p>Everything lives under <code>/v1</code>. Replies are JSON unless noted.</p>
+<p>Everything in this section needs Mjudio <strong>2.4</strong> or later. The examples continue
+from section 4: a project <code>$PID</code> with a song, a cover and <em>timed</em> lyrics.</p>
+
+<h3>One file or many</h3>
+
+<p>Some of these make <strong>one file</strong>. They answer with an ordinary export job, so you
+wait for it and download it as in steps 6 and 7. Others make <strong>several files</strong> in one
+go, called a <strong>run</strong>:</p>
+
+<div class="tablewrap">
+<table>
+  <tr><th>You want</th><th>Start it with</th><th>You get</th></tr>
+  <tr><td>Vertical clips of 15 to 30 seconds</td><td><code>POST …/hook-clips/exports</code></td><td>A run</td></tr>
+  <tr><td>A Spotify Canvas</td><td><code>POST …/canvas/exports</code></td><td>One job</td></tr>
+  <tr><td>Everything for one release</td><td><code>POST …/release-kit/exports</code></td><td>A run (Premium)</td></tr>
+  <tr><td>Files for every song of an album</td><td><code>POST …/batch/exports</code></td><td>A run (Premium)</td></tr>
+  <tr><td>The whole song with your Quick Post template</td><td><code>POST …/quick-post</code></td><td>One job</td></tr>
+  <tr><td>A 9:16 copy of a finished video</td><td><code>POST /v1/exports/{id}/vertical</code></td><td>One job</td></tr>
+</table>
+</div>
+
+<p>A run works the same way for all three kinds. <code>POST</code> starts it, <code>GET</code> on
+the same address shows it, <code>DELETE</code> cancels what is not finished, and
+<code>POST …/exports/continue</code> makes the files that failed or were cut short. The answer
+looks like this:</p>
+
+<pre><code>{
+  "kind": "hook-clips",
+  "active": true,
+  "files": [
+    {
+      "exportID": "6E0C…",
+      "fileName": "Night Drive – Hook Clip 1.mp4",
+      "format": "hookClip1",
+      "status": "running",
+      "progress": 0.42,
+      "downloadPath": "/v1/exports/6E0C…/file"
+    }
+  ]
+}</code></pre>
+
+<p>Ask again until <code>active</code> is <code>false</code>, then download each file with status
+<code>completed</code>. A batch can also say <code>skipped</code> or <code>not_exported</code>,
+with the reason in <code>detail</code>.</p>
+
+<h3>A clip of the chorus</h3>
+
+<p>Mjudio finds the chorus in the lyrics by itself. To see what it found, ask for
+<code>GET /v1/projects/$PID/hook-clips</code>. To export it:</p>
+
+<pre><code>curl -s -d '' -H "$AUTH" "$BASE/v1/projects/$PID/hook-clips/exports"
+curl -s -H "$AUTH" "$BASE/v1/projects/$PID/hook-clips/exports"</code></pre>
+
+<p>To choose the part yourself, add a segment first. Times are seconds from the start of the
+video, and are held to 15 to 30 seconds:</p>
+
+<pre><code>curl -s -H "$AUTH" -H 'Content-Type: application/json' \
+  -d '{"startSeconds":45,"endSeconds":70,"chosen":true}' \
+  "$BASE/v1/projects/$PID/hook-clips"</code></pre>
+
+<p>An export makes every segment whose <code>chosen</code> is true, or only those in
+<code>segmentIDs</code>.</p>
+
+<h3>A Spotify Canvas</h3>
+
+<pre><code>curl -s -X PATCH -H "$AUTH" -H 'Content-Type: application/json' \
+  -d '{"durationSeconds":5,"motion":"slowZoom","loop":"rebound"}' \
+  "$BASE/v1/projects/$PID/canvas"
+curl -s -d '' -H "$AUTH" "$BASE/v1/projects/$PID/canvas/exports"</code></pre>
+
+<p>The project needs a cover picture. The free plan makes one Canvas a month, so set it up before
+you export it.</p>
+
+<h3>A Release Kit</h3>
+
+<p>Look before you start: <code>files</code> is what would be made now, and <code>issues</code>
+says what is missing.</p>
+
+<pre><code>curl -s -H "$AUTH" "$BASE/v1/projects/$PID/release-kit"
+curl -s -X PATCH -H "$AUTH" -H 'Content-Type: application/json' \
+  -d '{"items":["lyricPortrait","spotifyCanvas"],"lyricResolution":"1080p"}' \
+  "$BASE/v1/projects/$PID/release-kit"
+curl -s -d '' -H "$AUTH" "$BASE/v1/projects/$PID/release-kit/exports"</code></pre>
+
+<h3>An album</h3>
+
+<p>One audio file with a track list is an album. Send the track list, and the project gets one
+entry in <code>songs</code> for each track:</p>
+
+<pre><code>curl -s -X POST -H "$AUTH" --data-binary $'00:00 First Song\n03:12 Second Song' \
+  "$BASE/v1/projects/$PID/chapters"
+curl -s -X PATCH -H "$AUTH" -H 'Content-Type: application/json' \
+  -d '{"outputs":["hookClip","spotifyCanvas"]}' \
+  "$BASE/v1/projects/$PID/batch"
+curl -s -d '' -H "$AUTH" "$BASE/v1/projects/$PID/batch/exports"</code></pre>
+
+<p>The middle call answers with the whole plan: every file, which ones would be skipped and why,
+and how much space they need. Nothing else can be exported while a batch runs.</p>
+
+<p>In an album, calls about a single song need to know which one. Pass its <code>key</code> from
+<code>songs</code> as <code>songKey</code>. Without it they answer
+<code>400 song_required</code>.</p>
+
+<h3>The same thing in Python</h3>
+
+<p>Save the client from <a href="#python">section 6</a> as <code>mjudio.py</code>. This script,
+beside it, makes a chorus clip and a Canvas from <code>song.mp3</code>, <code>cover.jpg</code> and
+<code>lyrics.lrc</code>. It works on the free plan, where it uses one export of the day and the
+Canvas of the month:</p>
+
+<pre><code>"""One song in, a chorus clip and a Spotify Canvas out."""
+import pathlib, time
+from mjudio import Mjudio
+
+RAW = "application/octet-stream"
+app = Mjudio()
+project = app.create("Night Drive", "lofi-dusk")
+base = f"/v1/projects/{project['id']}"
+
+app.set_audio(project["id"], pathlib.Path("song.mp3"))
+app.call("PUT", f"{base}/artwork?filename=cover.jpg", pathlib.Path("cover.jpg").read_bytes(), RAW)
+app.call("POST", f"{base}/lyrics?format=lrc", pathlib.Path("lyrics.lrc").read_bytes(), RAW)
+
+
+def finish_run(kind):
+    """Waits for a run (hook-clips, release-kit or batch) and downloads its files."""
+    while (run := app.call("GET", f"{base}/{kind}/exports"))["active"]:
+        time.sleep(2)
+    for file in run["files"]:
+        if file["status"] == "completed":
+            app.download(file["exportID"], pathlib.Path(file["fileName"]))
+            print("saved", file["fileName"])
+        else:
+            print(file["status"], file["format"], file.get("detail", ""))
+
+
+app.call("POST", f"{base}/hook-clips/exports", {})
+finish_run("hook-clips")
+
+canvas = app.call("POST", f"{base}/canvas/exports", {})
+app.wait(canvas["id"])
+app.download(canvas["id"], pathlib.Path("Night Drive – Canvas.mp4"))
+print("saved the Canvas")</code></pre>
+
+<h2 id="look">8. Changing the look</h2>
+
+<p>Needs Mjudio <strong>2.4</strong> or later. A template is still the quickest way to a look. On
+top of it, a script can change these:</p>
+
+<pre><code># Sound treatment, moving cover, artist
+curl -s -X PATCH -H "$AUTH" -H 'Content-Type: application/json' \
+  -d '{"musicBoost":"electroPop","animatedCover":"slowZoom","artist":"Lan"}' \
+  "$BASE/v1/projects/$PID"
+
+# A video behind everything. Send more and they play one after another.
+curl -s -X POST -H "$AUTH" --data-binary @rain.mp4 \
+  "$BASE/v1/projects/$PID/background-videos?filename=rain.mp4"
+
+# Effects, on a layer whose kind is "visualizer"
+curl -s -X PATCH -H "$AUTH" -H 'Content-Type: application/json' \
+  -d '{"bassGlow":{"enabled":true,"level":60},"motionBlur":{"enabled":true,"level":40}}' \
+  "$BASE/v1/projects/$PID/layers/$VISUALIZER_ID"</code></pre>
+
+<p><strong>Setting is free, exporting may not be.</strong> The project's
+<code>premiumParts</code> lists what a free plan could not export, so check that it is empty
+before you start a render. Unlike the resolution, these are refused, not turned down.</p>
+
+<p>A <strong>Brand Kit</strong> keeps your font, colours and logo for every project. Applying one
+is Premium:</p>
+
+<pre><code>curl -s -H "$AUTH" -H 'Content-Type: application/json' \
+  -d '{"name":"Lan","textColor":"#FFFFFF","highlightColor":"#FFD166","visualizerColor":"#00E5FF"}' \
+  "$BASE/v1/brand-kits"
+curl -s -X PATCH -H "$AUTH" -H 'Content-Type: application/json' \
+  -d "{\"kitID\":\"$KIT_ID\"}" "$BASE/v1/projects/$PID/brand-kit"</code></pre>
+
+<h2 id="reference">9. Endpoint reference</h2>
+
+<p>Everything lives under <code>/v1</code>. Replies are JSON unless noted. <strong>2.4</strong>
+marks what needs that version.</p>
 
 <h3>Status and templates</h3>
 
 <div class="tablewrap">
 <table>
   <tr><th>Call</th><th>What it does</th></tr>
-  <tr><td><code>GET /v1/health</code></td><td>Version, plan, renderer state, project count, exports left today, which projects are open in a window</td></tr>
+  <tr><td><code>GET /v1/health</code></td><td>Version, plan, renderer state, project count, exports left today, Canvases left this month, which projects are open in a window</td></tr>
   <tr><td><code>GET /v1/templates</code></td><td>Every built-in template: <code>id</code>, <code>name</code>, <code>category</code>, <code>premium</code>, <code>designedFor</code></td></tr>
 </table>
 </div>
@@ -442,9 +666,9 @@ if __name__ == "__main__":
 <table>
   <tr><th>Call</th><th>What it does</th></tr>
   <tr><td><code>GET /v1/projects</code></td><td>Summaries, newest first</td></tr>
-  <tr><td><code>POST /v1/projects</code></td><td><code>{name?, templateID?, aspectRatio?}</code> → <code>201</code> with the full project</td></tr>
-  <tr><td><code>GET /v1/projects/{id}</code></td><td>The full project, including its layers</td></tr>
-  <tr><td><code>PATCH /v1/projects/{id}</code></td><td><code>{name?, aspectRatio?, templateID?, trimStartSeconds?, trimEndSeconds?, fadeInSeconds?, fadeOutSeconds?}</code></td></tr>
+  <tr><td><code>POST /v1/projects</code></td><td><code>{name?, templateID?, aspectRatio?}</code>, and <strong>2.4</strong> <code>{artist?, aiMusic?}</code> → <code>201</code> with the full project</td></tr>
+  <tr><td><code>GET /v1/projects/{id}</code></td><td>The full project, including its layers, and from <strong>2.4</strong> its songs, background videos and <code>premiumParts</code></td></tr>
+  <tr><td><code>PATCH /v1/projects/{id}</code></td><td><code>{name?, aspectRatio?, templateID?, trimStartSeconds?, trimEndSeconds?, fadeInSeconds?, fadeOutSeconds?}</code>, and <strong>2.4</strong> <code>{artist?, aiMusic?, musicBoost?, animatedCover?, backgroundKind?}</code></td></tr>
   <tr><td><code>DELETE /v1/projects/{id}</code></td><td><code>204</code></td></tr>
 </table>
 </div>
@@ -456,8 +680,25 @@ if __name__ == "__main__":
   <tr><th>Call</th><th>What it does</th></tr>
   <tr><td><code>PUT /v1/projects/{id}/audio?filename=song.mp3</code></td><td>Raw bytes. Embeds the track and runs the analysis before replying</td></tr>
   <tr><td><code>PUT /v1/projects/{id}/artwork?filename=cover.jpg</code></td><td>Raw bytes. Becomes the full-canvas backdrop</td></tr>
-  <tr><td><code>POST /v1/projects/{id}/lyrics?format=lrc</code></td><td><code>.lrc</code>, <code>.srt</code> or <code>txt</code> as the body</td></tr>
-  <tr><td><code>PATCH /v1/projects/{id}/layers/{layerID}</code></td><td><code>{name?, text?, hidden?, opacity?}</code></td></tr>
+  <tr><td><code>POST /v1/projects/{id}/lyrics?format=lrc</code></td><td><code>lrc</code>, <code>srt</code> or <code>txt</code> as the body. <strong>2.4</strong> <code>&amp;clean=true</code>, and with it <code>&amp;removeParentheses=true</code></td></tr>
+  <tr><td><code>POST /v1/projects/{id}/lyrics/autosync</code></td><td>Times the lyrics to the song. <code>?locale=en-US</code> names the language</td></tr>
+  <tr><td><code>GET /v1/projects/{id}/lyrics?format=srt</code></td><td>The timed lyrics as <code>srt</code> or <code>lrc</code> text</td></tr>
+  <tr><td><code>POST</code>, <code>GET /v1/projects/{id}/chapters</code></td><td>A track list, one <code>mm:ss Title</code> per line. It comes back as text for a YouTube description</td></tr>
+  <tr><td><code>PATCH /v1/projects/{id}/layers/{layerID}</code></td><td><code>{name?, text?, hidden?, opacity?}</code>. On a visualizer, <strong>2.4</strong> <code>{bassGlow?, motionBlur?, colorLayers?, colorSeparation?, resetEffects?}</code></td></tr>
+</table>
+</div>
+
+<h3>Background videos and Brand Kits <strong>2.4</strong></h3>
+
+<div class="tablewrap">
+<table>
+  <tr><th>Call</th><th>What it does</th></tr>
+  <tr><td><code>POST /v1/projects/{id}/background-videos?filename=a.mp4</code></td><td>Raw bytes of an <code>mp4</code>, <code>mov</code> or <code>m4v</code>. Adds a clip, up to ten</td></tr>
+  <tr><td><code>PUT</code>, <code>PATCH</code>, <code>DELETE …/background-videos/{clipID}</code></td><td>Replaces a clip, moves it with <code>{index}</code>, removes it</td></tr>
+  <tr><td><code>GET</code>, <code>POST /v1/brand-kits</code></td><td>Lists the kits, or makes one: <code>{name?, fromProjectID?, fontName?, textColor?, highlightColor?, visualizerColor?, logoCorner?, logoSize?, useForNewProjects?}</code></td></tr>
+  <tr><td><code>GET</code>, <code>PATCH</code>, <code>DELETE /v1/brand-kits/{id}</code></td><td>One kit. Deleting it leaves projects as they are</td></tr>
+  <tr><td><code>PUT</code>, <code>DELETE /v1/brand-kits/{id}/logo?filename=logo.png</code></td><td>Raw bytes of the logo</td></tr>
+  <tr><td><code>PATCH /v1/projects/{id}/brand-kit</code></td><td><code>{kitID?}</code> applies a kit. <code>{logoHidden?, logoCorner?, logoSize?}</code> changes the logo of this project only</td></tr>
 </table>
 </div>
 
@@ -474,7 +715,44 @@ if __name__ == "__main__":
 </table>
 </div>
 
-<h2 id="errors">8. When something goes wrong</h2>
+<h3>Clips, Canvas, Release Kit, albums, Quick Post <strong>2.4</strong></h3>
+
+<div class="tablewrap">
+<table>
+  <tr><th>Call</th><th>What it does</th></tr>
+  <tr><td><code>POST</code>, <code>GET</code>, <code>DELETE /v1/projects/{id}/{kind}/exports</code></td><td>Starts, shows or cancels a run. <code>{kind}</code> is <code>hook-clips</code>, <code>release-kit</code> or <code>batch</code></td></tr>
+  <tr><td><code>POST /v1/projects/{id}/{kind}/exports/continue</code></td><td>Makes the unfinished files. For a batch, <code>{"everything": true}</code> makes all of them again</td></tr>
+  <tr><td><code>GET</code>, <code>POST /v1/projects/{id}/hook-clips</code></td><td>Shows the segments and choruses of each song, or adds a segment: <code>{songKey?, startSeconds?, endSeconds?, chosen?}</code></td></tr>
+  <tr><td><code>PATCH</code>, <code>DELETE …/hook-clips/{segmentID}</code></td><td>Changes or deletes a segment</td></tr>
+  <tr><td><code>POST …/hook-clips/exports</code></td><td><code>{songKey?, segmentIDs?, resolution?, frameRate?, removeWatermark?}</code></td></tr>
+  <tr><td><code>GET</code>, <code>PATCH /v1/projects/{id}/canvas</code></td><td><code>{songKey?, durationSeconds?, motion?, visualizer?, startSeconds?, loop?, cropZoom?, cropX?, cropY?}</code></td></tr>
+  <tr><td><code>POST …/canvas/exports</code></td><td><code>{songKey?}</code> → one job</td></tr>
+  <tr><td><code>GET</code>, <code>PATCH /v1/projects/{id}/release-kit</code></td><td><code>{items?, lyricResolution?, lyricFrameRate?, albumMotionDurationSeconds?, albumMotionStyle?}</code></td></tr>
+  <tr><td><code>GET</code>, <code>PATCH /v1/projects/{id}/batch</code></td><td><code>{outputs?, excludedSongKeys?, lyricResolution?, lyricFrameRate?, hookResolution?, hookFrameRate?}</code></td></tr>
+  <tr><td><code>POST /v1/projects/{id}/quick-post</code></td><td><code>{applyTemplate?, acceptUnsureLyrics?}</code> → one job. <code>applyTemplate</code> replaces the look of a project you edited</td></tr>
+  <tr><td><code>GET</code>, <code>PATCH /v1/quick-post</code></td><td>The Quick Post template of this Mac: <code>{templateID?, useLookOfProjectID?, aspectRatio?, resolution?, frameRate?}</code></td></tr>
+  <tr><td><code>POST /v1/exports/{id}/vertical</code></td><td>A 9:16 copy of a finished export → one job. Not counted as a daily export</td></tr>
+  <tr><td><code>GET /v1/exports/{id}/caption</code></td><td>A caption for the post, as text</td></tr>
+  <tr><td><code>GET /v1/schedule</code></td><td>What Auto Schedule will post next, and how the last posts went. Read only</td></tr>
+</table>
+</div>
+
+<p>The values these fields take:</p>
+
+<div class="tablewrap">
+<table>
+  <tr><th>Field</th><th>Values</th></tr>
+  <tr><td><code>musicBoost</code></td><td><code>off</code>, <code>electroPop</code>. Premium: <code>progressiveHouse</code>, <code>tropicalHouse</code>, <code>bigRoomRave</code>, <code>deepHouse</code>, <code>melodicTechno</code></td></tr>
+  <tr><td><code>animatedCover</code></td><td><code>off</code>, <code>slowZoom</code>. Premium: <code>particles</code>, <code>beatLight</code></td></tr>
+  <tr><td><code>backgroundKind</code></td><td><code>image</code>, <code>video</code></td></tr>
+  <tr><td>Canvas <code>motion</code>, <code>loop</code></td><td><code>slowZoom</code>, <code>pan</code>, <code>still</code>; <code>rebound</code>, <code>hardCut</code></td></tr>
+  <tr><td>Release Kit <code>items</code></td><td><code>lyricLandscape</code>, <code>lyricPortrait</code>, <code>spotifyCanvas</code>, <code>albumMotion</code></td></tr>
+  <tr><td>Batch <code>outputs</code></td><td><code>hookClip</code>, <code>spotifyCanvas</code>, <code>lyricLandscape</code>, <code>lyricPortrait</code>, <code>albumMotion</code></td></tr>
+  <tr><td><code>logoCorner</code>, <code>logoSize</code></td><td><code>topLeft</code>, <code>topRight</code>, <code>bottomLeft</code>, <code>bottomRight</code>; <code>small</code>, <code>medium</code>, <code>large</code></td></tr>
+</table>
+</div>
+
+<h2 id="errors">10. When something goes wrong</h2>
 
 <p>Every non-2xx reply has the same shape. Branch on <code>error</code>, which is stable;
 <code>message</code> is prose and may be reworded.</p>
@@ -485,17 +763,23 @@ if __name__ == "__main__":
 <table>
   <tr><th>Code</th><th>error</th><th>What to do</th></tr>
   <tr><td>401</td><td>—</td><td>Missing or stale token. Re-read <code>endpoint.json</code>; the token may have been regenerated</td></tr>
-  <tr><td>403</td><td><code>premium_required</code></td><td>A Premium-only template on a free plan. Pick another <code>templateID</code></td></tr>
+  <tr><td>403</td><td><code>premium_required</code></td><td>Something Premium on a free plan: a template, or a part of the project that <code>message</code> names. Leave it out. Nothing was used up</td></tr>
+  <tr><td>403</td><td><code>canvas_limit_reached</code> <strong>2.4</strong></td><td>This month's free Canvas is used</td></tr>
+  <tr><td>400</td><td><code>song_required</code> <strong>2.4</strong></td><td>The project is an album. Say which song with <code>songKey</code></td></tr>
   <tr><td>403</td><td><code>project_limit_reached</code></td><td>The free plan's project count is full. Delete a project</td></tr>
   <tr><td>403</td><td><code>export_limit_reached</code></td><td>Today's free exports are used up. <code>remainingFreeExportsToday</code> in <code>/v1/health</code> is the counter</td></tr>
   <tr><td>403</td><td><code>export_queue_busy</code></td><td>The free plan runs one export at a time. Wait for the running job</td></tr>
   <tr><td>404</td><td><code>project_not_found</code>, <code>export_not_found</code>, <code>layer_not_found</code>, <code>template_not_found</code></td><td>Check the id — and that you have not deleted the job already</td></tr>
   <tr><td>409</td><td><code>project_open_in_editor</code></td><td>Close the editor window, or script a different project</td></tr>
   <tr><td>409</td><td><code>no_audio</code></td><td>Upload the track before trimming or exporting</td></tr>
+  <tr><td>409</td><td><code>lyrics_not_synced</code> <strong>2.4</strong></td><td>The lyrics have no times. Send <code>.lrc</code> or <code>.srt</code>, or call <code>…/lyrics/autosync</code></td></tr>
+  <tr><td>409</td><td><code>missing_cover</code>, <code>nothing_to_export</code> <strong>2.4</strong></td><td>Something the file needs is missing. For a Release Kit, <code>issues</code> says what</td></tr>
+  <tr><td>409</td><td><code>run_in_progress</code>, <code>batch_export_running</code> <strong>2.4</strong></td><td>Wait for the export that is running, or cancel it</td></tr>
+  <tr><td>409</td><td><code>background_video_unavailable</code> <strong>2.4</strong></td><td>A background video is gone. Replace or remove it</td></tr>
   <tr><td>409</td><td><code>not_a_text_layer</code></td><td><code>text</code> only applies to text layers</td></tr>
   <tr><td>409</td><td><code>export_not_ready</code></td><td>The job has not finished. Keep polling</td></tr>
   <tr><td>410</td><td><code>export_file_missing</code></td><td>The file is gone from the container — re-render</td></tr>
-  <tr><td>411 / 413</td><td>—</td><td>Send a <code>Content-Length</code> (no chunked encoding); bodies cap at 512 MB</td></tr>
+  <tr><td>411 / 413</td><td>—</td><td><code>411</code>: a <code>POST</code>, <code>PUT</code> or <code>PATCH</code> came without a <code>Content-Length</code>. With <code>curl</code>, add <code>-d ''</code>. <code>413</code>: bodies cap at 512 MB</td></tr>
   <tr><td>415</td><td><code>unsupported_audio_format</code>, <code>unsupported_lyric_format</code></td><td>Check the <code>?filename=</code> extension or <code>?format=</code></td></tr>
   <tr><td>422</td><td><code>unreadable_audio</code>, <code>analysis_failed</code>, <code>unreadable_image</code>, <code>no_lyric_lines</code></td><td>The file arrived but could not be decoded or parsed</td></tr>
   <tr><td>500</td><td><code>internal_error</code></td><td>A bug. The <code>message</code> carries the underlying error</td></tr>
@@ -524,7 +808,7 @@ can point a hostname at it. Use a shell, a script or a native tool instead.</p>
 </table>
 </div>
 
-<h2 id="limits">9. Plans, limits and the watermark</h2>
+<h2 id="limits">11. Plans, limits and the watermark</h2>
 
 <p>The API submits exports through the same code path as the <strong>Export</strong> button in
 the app, so the rules are identical either way. A script cannot obtain a render the app itself
@@ -538,23 +822,29 @@ time. Those numbers are configuration and can change, so trust <code>GET /v1/hea
 <code>remainingFreeExportsToday</code> is absent rather than a large number — there is no
 allowance to count down.</p>
 
+<p>From version 2.4 there is more to a plan than the size of the video. The
+<a href="../mcp/#limits">table on the AI assistants page</a> lists each feature, and it is the
+same for scripts.</p>
+
 <p>Premium-only <em>layers</em> behave differently from Premium templates: a free export does
 not fail, it renders without them, and the job reports
 <code>"omitsPremiumLayers": true</code>.</p>
 
-<h2 id="boundaries">10. What it deliberately will not do</h2>
+<h2 id="boundaries">12. What it deliberately will not do</h2>
 
 <ul>
   <li><strong>No file paths, in either direction.</strong> Media goes in as bytes and videos
   come out over HTTP, because a sandboxed app cannot open a path a script hands it.</li>
-  <li><strong>No fine-grained design.</strong> Layer geometry, keyframes, palettes, effects
-  and scenes are not exposed. Build the look once as a template inside the app, then apply it
+  <li><strong>No fine-grained design.</strong> The position and size of layers, keyframes and
+  scenes are not exposed. Build the look once as a template inside the app, then apply it
   by <code>templateID</code> — that is the intended workflow, not a workaround.</li>
+  <li><strong>No posting.</strong> A script can read what Auto Schedule will post, but it cannot
+  turn a schedule on or post anything to YouTube or TikTok.</li>
   <li><strong>No purchases</strong>, and nothing that would open a file panel.</li>
   <li><strong>No webhooks.</strong> Export progress is polled.</li>
 </ul>
 
-<h2 id="iphone">11. On iPhone and iPad</h2>
+<h2 id="iphone">13. On iPhone and iPad</h2>
 
 <p>The same server is in the iOS app and the same endpoints work, with one practical
 difference: loopback means <em>that device</em>. An iPhone's automation server is reachable

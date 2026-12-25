@@ -241,7 +241,7 @@ project there.</p>
 Invoke-RestMethod "$($cfg.baseURL)/v1/health" -Headers $headers</code></pre>
 
 <p>The <a href="../../tutorial/">Automation API</a> page walks through a whole video, step by
-step, and lists every endpoint. The requests and responses are the same on Windows, with four
+step, and lists every endpoint. The requests and responses are the same on Windows, with five
 differences:</p>
 
 <ul>
@@ -251,6 +251,8 @@ differences:</p>
       where that page's examples look for it.</li>
   <li>Music must be MP3, WAV, M4A, AAC or FLAC.</li>
   <li>Videos are always written as H.264, even when a request asks for another codec.</li>
+  <li>What that page marks <strong>2.4</strong> belongs to the Mac app, and Mjudio for Windows does
+      not have it.</li>
 </ul>
 
 <h2 id="youtube">8. A YouTube channel pipeline: auto-eliza-m</h2>
