@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mjudio.ai-sprite.org/sitemap.xml

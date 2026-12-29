@@ -1,18 +1,18 @@
 # Mjudio — support pages
 
-Legal and support pages for the [Mjudio](https://sang89vh.github.io/mjudio/) macOS app
+Legal and support pages for the [Mjudio](https://mjudio.ai-sprite.org/) macOS app
 (Music Studio Visualizer), served with GitHub Pages.
 
 | Page | URL |
 | --- | --- |
-| Terms of Service | https://sang89vh.github.io/mjudio/terms |
-| Privacy Policy | https://sang89vh.github.io/mjudio/privacy |
-| FAQ | https://sang89vh.github.io/mjudio/faq |
-| Automation API tutorial | https://sang89vh.github.io/mjudio/tutorial |
-| AI assistants (macOS app) | https://sang89vh.github.io/mjudio/mcp |
-| Mjudio for Windows | https://sang89vh.github.io/mjudio/windows/ |
-| Windows: Automation and AI assistants | https://sang89vh.github.io/mjudio/windows/automation |
-| Windows: FAQ, Privacy, Terms | https://sang89vh.github.io/mjudio/windows/faq, /windows/privacy, /windows/terms |
+| Terms of Service | https://mjudio.ai-sprite.org/terms |
+| Privacy Policy | https://mjudio.ai-sprite.org/privacy |
+| FAQ | https://mjudio.ai-sprite.org/faq |
+| Automation API tutorial | https://mjudio.ai-sprite.org/tutorial |
+| AI assistants (macOS app) | https://mjudio.ai-sprite.org/mcp |
+| Mjudio for Windows | https://mjudio.ai-sprite.org/windows/ |
+| Windows: Automation and AI assistants | https://mjudio.ai-sprite.org/windows/automation |
+| Windows: FAQ, Privacy, Terms | https://mjudio.ai-sprite.org/windows/faq, /windows/privacy, /windows/terms |
 
 The first three URLs are referenced from inside the app (the paywall, Settings and the Help
 menu) and are the ones App Review checks. The tutorial documents the loopback automation
