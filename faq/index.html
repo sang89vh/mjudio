@@ -22,8 +22,8 @@
 </header>
 
 <h1>Frequently Asked Questions</h1>
-<p class="lede">Turning an audio file into a music visualizer or lyric video on your Mac.</p>
-<p class="updated">Updated 22 December 2026</p>
+<p class="lede">Turning an audio file into a music visualizer or lyric video on your Mac, iPhone or iPad.</p>
+<p class="updated">Updated 30 December 2026</p>
 
 <h2>Getting started</h2>
 
@@ -33,27 +33,29 @@ graphics move in time with the audio, or a <strong>lyric video</strong>, where t
 in sync with the track. You do not need any video editing experience.</p>
 
 <h3>What do I need to run it?</h3>
-<p>A Mac running <strong>macOS 14 (Sonoma) or later</strong>. Mjudio is a native macOS app and
-uses your Mac's graphics hardware to render, so it works well on Apple silicon.</p>
+<p>A Mac running <strong>macOS 14 (Sonoma) or later</strong>, or an iPhone or iPad running
+<strong>iOS 17 or iPadOS 17 or later</strong>. Mjudio is a native app on each of them and uses
+the device's graphics hardware to render. Timing lyrics to a song automatically needs macOS 26,
+iOS 26 or iPadOS 26 or later.</p>
 
 <h3>Which audio formats can I import?</h3>
 <p>MP3, WAV, M4A, AAC, AIFF (and AIFC), CAF, FLAC, and audio from MP4 and M4B files.</p>
 
 <h3>Can I add my own lyrics?</h3>
-<p>Yes. Type them in, or import a timed lyric file in <code>.lrc</code> or <code>.srt</code>
+<p>Yes. Type or paste them in and tap along, or, with Premium, import a timed lyric file in <code>.lrc</code> or <code>.srt</code>
 format. You can adjust the timing of each line inside the app.</p>
 
 <h2>Exporting</h2>
 
 <h3>What resolutions can I export?</h3>
-<p>720p, 1080p and 4K (2160p), encoded with H.264 or HEVC.</p>
+<p>720p on the free plan. Premium adds 1080p, 2K and 4K (2160p), and HEVC beside H.264.</p>
 
 <h3>How long does an export take?</h3>
-<p>It depends on the length of the track, the resolution and your Mac. Rendering runs on the
+<p>It depends on the length of the track, the resolution and your device. Rendering runs on the
 GPU, and exports are queued and written in the background — you can line up several and carry
 on using the app while they run.</p>
 
-<h3>What happens if my Mac shuts down mid-export?</h3>
+<h3>What happens if my device shuts down mid-export?</h3>
 <p>Exports are written in segments and checkpointed as they go, so an interrupted export can
 resume from the last completed segment rather than starting over.</p>
 
@@ -64,8 +66,8 @@ you see while editing is what gets written to disk.</p>
 <h2>Free tier and upgrading</h2>
 
 <h3>What do I get for free?</h3>
-<p>The full editor — every visualizer style, lyric syncing, layers, templates and timeline
-editing. The free tier applies these limits:</p>
+<p>The full editor: four of the five visualizer styles, lyric syncing by tapping along, layers,
+some of the templates and timeline editing. This is what Premium adds:</p>
 <div class="tablewrap">
 <table>
   <tr><th>Limit</th><th>Free</th><th>Premium</th></tr>
@@ -73,6 +75,12 @@ editing. The free tier applies these limits:</p>
   <tr><td>Maximum export resolution</td><td>720p</td><td>4K</td></tr>
   <tr><td>Exports per day</td><td>3</td><td>Unlimited</td></tr>
   <tr><td>Saved projects</td><td>5</td><td>Unlimited</td></tr>
+  <tr><td>.lrc and .srt lyric import</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Sphere visualizer</td><td>No</td><td>Yes</td></tr>
+  <tr><td>HEVC export</td><td>No</td><td>Yes</td></tr>
+  <tr><td>Background videos (2.4)</td><td>1</td><td>10</td></tr>
+  <tr><td>Music Boost styles (2.4)</td><td>1</td><td>6</td></tr>
+  <tr><td>Schedule, Release Kit and batch export (2.4)</td><td>No</td><td>Yes</td></tr>
 </table>
 </div>
 <p>These are the current default values and may be adjusted in future versions. The app always
@@ -85,8 +93,9 @@ shows the limits that apply to your installation.</p>
 above.</p>
 
 <h3>How do I cancel a subscription?</h3>
-<p>In <strong>System Settings ▸ Apple Account ▸ Media &amp; Purchases ▸ Subscriptions</strong>,
-or through the App Store. Subscriptions are billed by Apple, so cancellation happens on
+<p>On a Mac, in <strong>System Settings ▸ Apple Account ▸ Media &amp; Purchases ▸
+Subscriptions</strong>. On an iPhone or iPad, in <strong>Settings ▸ your name ▸
+Subscriptions</strong>. Or through the App Store. Subscriptions are billed by Apple, so cancellation happens on
 Apple's side rather than inside Mjudio. See the <a href="../terms/">Terms</a> for details.</p>
 
 <h3>I bought Mjudio before. How do I get it back?</h3>
@@ -105,18 +114,18 @@ wrong with the app itself, please contact us first — we may be able to fix it.
 <p>Not to us, and not to anyone else unless you choose it. Editing and exporting work offline,
 and we never receive your audio, images, lyrics or videos.</p>
 <p>From version 2.4 there is one optional feature that uploads: <strong>Auto Schedule</strong>.
-If you connect your YouTube or TikTok account and set up a schedule, the finished videos go from
-your device straight to that account. If you do not use it, nothing is uploaded. See the
+If you connect your TikTok account and set up a schedule, the finished videos go from
+your device straight to that account. Posting to YouTube is not available yet. If you do not use it, nothing is uploaded. See the
 <a href="../privacy/">Privacy Policy</a>.</p>
 
 <h3>Do you collect analytics?</h3>
 <p>Not in the sense people usually mean. The app writes a small diagnostic log to a file in its
-own folder on your Mac, and that file is never transmitted anywhere. You can switch it off in
+own folder on your device, and that file is never transmitted anywhere. You can switch it off in
 Settings.</p>
 
 <h3>Why does Mjudio ask permission to open a file?</h3>
 <p>Mjudio is sandboxed, which means it can only read files you specifically hand to it. That is
-a security feature of macOS and the reason the app cannot browse your disk on its own.</p>
+a security feature of Apple's systems and the reason the app cannot browse your files on its own.</p>
 
 <h3>Why does the app say my audio file is missing?</h3>
 <p>Because a file it was using was moved, renamed or deleted, or is on a drive that is not
@@ -125,7 +134,7 @@ connected. Open the project and point it at the file again to relink it.</p>
 <h2>Still stuck?</h2>
 <div class="card">
   <p>Email <a href="mailto:sang89vh@icloud.com">sang89vh@icloud.com</a> or call
-  <a href="tel:+84356054323">+84 356 054 323</a>. Telling us your macOS version and what you
+  <a href="tel:+84356054323">+84 356 054 323</a>. Telling us your device, its system version and what you
   were doing when the problem happened helps a lot.</p>
 </div>
 
