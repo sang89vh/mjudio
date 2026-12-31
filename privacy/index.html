@@ -22,10 +22,10 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="lede">Mjudio does not collect your personal data. Your work stays on your Mac, iPhone
-or iPad unless you choose to send a finished video somewhere, for example by connecting YouTube
-or TikTok to Auto Schedule.</p>
-<p class="updated">Effective 30 December 2026</p>
+<p class="lede">We receive none of your personal data. Your work stays on your device unless you choose to
+send a finished video somewhere, for example by connecting YouTube or TikTok to Auto Schedule.
+Some features send data to other companies, such as TikTok, as described below.</p>
+<p class="updated">Effective 31 December 2026</p>
 
 <div class="card">
   <p><strong>The short version.</strong> Mjudio has no user accounts of its own, no servers and
@@ -42,6 +42,7 @@ YouTube or TikTok, the account details described in section 3 are kept on your d
 not sent to us.</p>
 
 <h2>2. Your media stays on your device</h2>
+<p>This section describes the Mac, iPhone and iPad app. For Android see <a href="#android">section 10</a>.</p>
 <p>Editing and exporting work offline. The audio you import, the images and video you add, the
 lyrics you write and the videos you export are all read, processed and written locally on
 your Mac, iPhone or iPad. None of it is uploaded, transmitted or backed up to us. It goes to
@@ -116,7 +117,10 @@ information received from Google APIs adheres to the
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services
 User Data Policy</a>, including the Limited Use requirements.</p>
 
+<p>On Android some details differ: see <a href="#android">section 10</a>.</p>
+
 <h2>4. Usage statistics stay on your device too</h2>
+<p>This section describes the Mac, iPhone and iPad app. For Android see <a href="#android">section 10</a>.</p>
 <p>Mjudio records a small local diagnostic log — for example, that an export started, its
 resolution and frame rate, and how long it took. This log is written to a plain file inside
 the app's own private folder on your device.</p>
@@ -128,6 +132,7 @@ inspect it if you want to. You can turn the recording off entirely in
 names, no file paths, no audio, no images and no lyrics.</p>
 
 <h2>5. Network activity</h2>
+<p>This section describes the Mac, iPhone and iPad app. For Android see <a href="#android">section 10</a>.</p>
 <p>Versions of Mjudio before 2.4 make no network requests at all. From version 2.4, the app
 connects to the internet only for Auto Schedule, and only to Google and TikTok: to sign you in,
 to show your account name and picture, and to upload and check your scheduled posts. Editing
@@ -141,6 +146,7 @@ them.</p>
 section.</p>
 
 <h2>6. Purchases and subscriptions</h2>
+<p>This section is about purchases in the App Store. For Google Play see <a href="#android">section 10</a>.</p>
 <p>Mjudio offers optional paid upgrades. All payments are processed by <strong>Apple</strong>
 through the App Store using StoreKit. We never see, receive or store your payment details,
 credit card numbers or Apple Account credentials.</p>
@@ -153,8 +159,8 @@ governed by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Polic
 Mjudio itself uploads is what Auto Schedule sends to YouTube or TikTok on your instructions
 (section 3).</p>
 <p>We send your data only to services that give it the same or equal protection as this policy
-describes: TikTok, and Google once YouTube is available, each under its own terms and privacy
-policy linked in section 3.</p>
+describes: TikTok, Google Play on Android, and YouTube once it is available, each under its own
+terms and privacy policy linked in this policy.</p>
 <p>Mjudio contains no third-party advertising, no third-party analytics SDKs and no social
 media trackers. From version 2.4, the iPhone and iPad app includes TikTok's own software kit,
 used only when you sign in to TikTok or send it a video.</p>
@@ -169,7 +175,29 @@ example an online template library — this policy will be updated before that v
 released, and the effective date above will change. Continued use of a new version after such
 an update means you accept the revised policy.</p>
 
-<h2>10. Contact</h2>
+<h2 id="android">10. Mjudio for Android</h2>
+<p>This section applies when you installed Mjudio from Google Play. We run no server and receive none of your songs, projects or videos. Some information goes to Google Play and, if you connect it, to TikTok. This section says which.</p>
+<p><strong>What stays on your device.</strong> Your projects, imported songs, lyrics, pictures and settings are kept in the app's private storage. Mjudio reads only files you pick or share with it. Finished videos are saved on your device, in the shared Movies folder or a folder you choose. Your projects are not part of Android's cloud backup, and removing the app deletes them. Videos you exported stay until you delete them.</p>
+<p><strong>Usage log.</strong> Mjudio keeps a small log on your device, for example that an export finished. It is never sent to us or anyone else. You can turn it off in Settings.</p>
+<p><strong>Purchases.</strong> Google Play handles payment, and we never see your card details. Mjudio asks Google Play which Mjudio purchases are active and keeps the answer on your device to unlock Premium. Google shows us order information in its developer console.</p>
+<p><strong>Ratings.</strong> Mjudio may ask Google Play to show its rating window. Your rating and anything you write go to Google Play and appear as your review. You can change or delete it there.</p>
+<p><strong>Timing lyrics.</strong> If you let Mjudio time your lyrics, it passes the sound of the song to the speech recognition service on your device, using Android's on-device recognition. Android may download a language model for it. That service is provided by Google or the maker of your device, under its own privacy policy.</p>
+<p><strong>Auto Schedule and TikTok.</strong> Auto Schedule is optional. Section 3 describes what is sent to TikTok, what is read from your account, and how long history is kept. On Android:</p>
+<ul>
+  <li>You sign in on TikTok's own page in your browser. The Android app contains no TikTok software kit.</li>
+  <li>The access tokens are encrypted with a key held in the Android Keystore.</li>
+  <li>The finished video, its caption and your posting choices go straight from your device to TikTok, over HTTPS, and only after you confirm that post.</li>
+  <li>Disconnecting deletes the tokens and account details from your device and asks TikTok to cancel Mjudio's access. Please disconnect before removing the app.</li>
+  <li>Posting to YouTube is not available yet.</li>
+</ul>
+<p><strong>Sharing.</strong> When you share a video, Android hands it to the app you choose. That app's privacy policy then applies.</p>
+<p><strong>Automation.</strong> You can turn on a local interface for your own scripts. It is off at first, can be reached only from your device or a computer you connect to it for this, needs a secret token, and works only while Mjudio is on the screen.</p>
+<p><strong>Permissions.</strong> Mjudio uses internet and network access for the services named here, notifications if you allow them, and background work to finish exports and scheduled videos. It starts after a restart only to set your schedule again. It does not ask for your location, contacts, camera or microphone.</p>
+<p><strong>Advertising and reports.</strong> Mjudio shows no ads, does not use the advertising ID and contains no analytics service. Google Play may collect crash and performance reports from your device, depending on your Android settings, and show them to us without your name.</p>
+<p><strong>Deleting your data.</strong> There is no Mjudio account to delete. Removing the app deletes what it stored. Videos already posted, your reviews and your purchase history are managed in TikTok and Google Play. If you write to our support, we keep your message for up to 12 months, and delete it earlier if you ask.</p>
+<p><strong>Their policies.</strong> <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://www.tiktok.com/legal/privacy-policy">TikTok Privacy Policy</a>.</p>
+
+<h2>11. Contact</h2>
 <p>Questions about this policy, or about privacy in Mjudio:</p>
 <ul>
   <li>Email: <a href="mailto:sang89vh@icloud.com">sang89vh@icloud.com</a></li>
