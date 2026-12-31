@@ -22,24 +22,26 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="lede">We receive none of your personal data. Your work stays on your device unless you choose to
+<p class="lede">We keep none of your personal data. Your work stays on your device unless you choose to
 send a finished video somewhere, for example by connecting YouTube or TikTok to Auto Schedule.
 Some features send data to other companies, such as TikTok, as described below.</p>
 <p class="updated">Effective 31 December 2026</p>
 
 <div class="card">
-  <p><strong>The short version.</strong> Mjudio has no user accounts of its own, no servers and
-  no tracking. We never receive your audio files, images, lyrics or finished videos.</p>
+  <p><strong>The short version.</strong> Mjudio has no user accounts of its own and no
+  tracking. We never receive your audio files, images, lyrics or finished videos.</p>
   <p><strong>The exception you control.</strong> Auto Schedule, an optional feature in version
   2.4 and later, uploads finished videos from your device straight to your own YouTube or TikTok
-  account. It does nothing until you connect an account and set up a schedule.</p>
+  account. It does nothing until you connect an account and set up a schedule. Connecting TikTok
+  uses a small relay of ours that stores nothing; section 3 explains it.</p>
 </div>
 
 <h2>1. Information we collect</h2>
 <p><strong>None.</strong> Mjudio does not ask for your name, email address, phone number or
 any other identifying information. There is no sign-up and no Mjudio account. If you connect
-YouTube or TikTok, the account details described in section 3 are kept on your device and are
-not sent to us.</p>
+YouTube or TikTok, the account details described in section 3 are kept on your device. For
+TikTok only, sign-in codes and access tokens pass through our relay, which does not store
+them.</p>
 
 <h2>2. Your media stays on your device</h2>
 <p>This section describes the Mac, iPhone and iPad app. For Android see <a href="#android">section 10</a>.</p>
@@ -60,8 +62,8 @@ Google's or TikTok's own page or app, so Mjudio never sees your password.</p>
 Until then Auto Schedule offers TikTok only, and Mjudio does not connect to YouTube or Google.
 What this policy says about YouTube applies from the version that offers it.</p>
 
-<p><strong>What is sent, and to whom.</strong> Everything goes directly from your device to the
-platform you chose. We have no server in between and receive none of it.</p>
+<p><strong>What is sent, and to whom.</strong> Your videos and everything you write for them go
+directly from your device to the platform you chose. They never pass through us.</p>
 <ul>
   <li><strong>YouTube (Google):</strong> the finished video, its title and description, its
   visibility and publishing time, and your "made for kids" and synthetic content answers.</li>
@@ -70,6 +72,16 @@ platform you chose. We have no server in between and receive none of it.</p>
   after you confirm that post.</li>
 </ul>
 <p>As with any internet connection, the platform also sees your IP address.</p>
+
+<p><strong>Connecting TikTok on Mac, iPhone and iPad: our relay.</strong> TikTok accepts a sign-in
+only together with a secret key of the app, and that key must not be inside the app. So when you
+connect TikTok, when the connection is renewed and when you disconnect, Mjudio sends TikTok's
+sign-in code or your access tokens to a small relay that we run on Google Cloud. The relay adds
+the key, passes the request to TikTok and returns TikTok's answer, which holds the new tokens and
+your TikTok account identifier. It stores none of this. We log only the kind of request, the
+result and how long it took, without your IP address, codes, tokens or account. Your videos and
+captions never go through it. YouTube does not use the relay: your device talks to Google
+directly.</p>
 
 <p><strong>What Mjudio reads from your account.</strong> From YouTube: your channel's name,
 picture and identifiers, and, if an upload was interrupted, your most recent uploads, to check
@@ -102,10 +114,10 @@ before deleting the app. You can also remove Mjudio's access yourself in your
 or in the TikTok app's settings. Videos already posted stay on YouTube or TikTok until you delete
 them there.</p>
 
-<p><strong>How it is protected.</strong> Mjudio sends data to Google and TikTok only over
-encrypted HTTPS connections. The access tokens are stored in the system Keychain, which the
+<p><strong>How it is protected.</strong> Mjudio sends data to Google, TikTok and our relay
+only over encrypted HTTPS connections. The access tokens are stored in the system Keychain, which the
 operating system encrypts, and the other account details stay inside the app's own private
-storage. We have no server and hold no copy of this data, so we cannot read it.</p>
+storage. We hold no copy of this data.</p>
 
 <p><strong>The platforms' own rules.</strong> Mjudio uses YouTube API Services for YouTube
 uploads. What YouTube and TikTok do with your videos and account is governed by the
@@ -176,7 +188,7 @@ released, and the effective date above will change. Continued use of a new versi
 an update means you accept the revised policy.</p>
 
 <h2 id="android">10. Mjudio for Android</h2>
-<p>This section applies when you installed Mjudio from Google Play. We run no server and receive none of your songs, projects or videos. Some information goes to Google Play and, if you connect it, to TikTok. This section says which.</p>
+<p>This section applies when you installed Mjudio from Google Play. The Android app uses no server of ours, also not the relay in section 3, and we receive none of your songs, projects or videos. Some information goes to Google Play and, if you connect it, to TikTok. This section says which.</p>
 <p><strong>What stays on your device.</strong> Your projects, imported songs, lyrics, pictures and settings are kept in the app's private storage. Mjudio reads only files you pick or share with it. Finished videos are saved on your device, in the shared Movies folder or a folder you choose. Your projects are not part of Android's cloud backup, and removing the app deletes them. Videos you exported stay until you delete them.</p>
 <p><strong>Usage log.</strong> Mjudio keeps a small log on your device, for example that an export finished. It is never sent to us or anyone else. You can turn it off in Settings.</p>
 <p><strong>Purchases.</strong> Google Play handles payment, and we never see your card details. Mjudio asks Google Play which Mjudio purchases are active and keeps the answer on your device to unlock Premium. Google shows us order information in its developer console.</p>
