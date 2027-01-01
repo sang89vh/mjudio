@@ -25,7 +25,7 @@
 <p class="lede">We keep none of your personal data. Your work stays on your device unless you choose to
 send a finished video somewhere, for example by connecting YouTube or TikTok to Auto Schedule.
 Some features send data to other companies, such as TikTok, as described below.</p>
-<p class="updated">Effective 31 December 2026</p>
+<p class="updated">Effective 1 January 2027</p>
 
 <div class="card">
   <p><strong>The short version.</strong> Mjudio has no user accounts of its own and no
@@ -73,7 +73,7 @@ directly from your device to the platform you chose. They never pass through us.
 </ul>
 <p>As with any internet connection, the platform also sees your IP address.</p>
 
-<p><strong>Connecting TikTok on Mac, iPhone and iPad: our relay.</strong> TikTok accepts a sign-in
+<p><strong>Connecting TikTok: our relay.</strong> TikTok accepts a sign-in
 only together with a secret key of the app, and that key must not be inside the app. So when you
 connect TikTok, when the connection is renewed and when you disconnect, Mjudio sends TikTok's
 sign-in code or your access tokens to a small relay that we run on Google Cloud. The relay adds
@@ -188,7 +188,7 @@ released, and the effective date above will change. Continued use of a new versi
 an update means you accept the revised policy.</p>
 
 <h2 id="android">10. Mjudio for Android</h2>
-<p>This section applies when you installed Mjudio from Google Play. The Android app uses no server of ours, also not the relay in section 3, and we receive none of your songs, projects or videos. Some information goes to Google Play and, if you connect it, to TikTok. This section says which.</p>
+<p>This section applies when you installed Mjudio from Google Play. We receive none of your songs, projects or videos. The only server of ours that the Android app uses is the relay in section 3, and only if you connect TikTok. Some information goes to Google Play and, if you connect it, to TikTok. This section says which.</p>
 <p><strong>What stays on your device.</strong> Your projects, imported songs, lyrics, pictures and settings are kept in the app's private storage. Mjudio reads only files you pick or share with it. Finished videos are saved on your device, in the shared Movies folder or a folder you choose. Your projects are not part of Android's cloud backup, and removing the app deletes them. Videos you exported stay until you delete them.</p>
 <p><strong>Usage log.</strong> Mjudio keeps a small log on your device, for example that an export finished. It is never sent to us or anyone else. You can turn it off in Settings.</p>
 <p><strong>Purchases.</strong> Google Play handles payment, and we never see your card details. Mjudio asks Google Play which Mjudio purchases are active and keeps the answer on your device to unlock Premium. Google shows us order information in its developer console.</p>
@@ -197,9 +197,10 @@ an update means you accept the revised policy.</p>
 <p><strong>Auto Schedule and TikTok.</strong> Auto Schedule is optional. Section 3 describes what is sent to TikTok, what is read from your account, and how long history is kept. On Android:</p>
 <ul>
   <li>You sign in on TikTok's own page in your browser. The Android app contains no TikTok software kit.</li>
+  <li>When you connect TikTok, when the connection is renewed and when you disconnect, the sign-in code or your access tokens pass through our relay, as section 3 describes. The relay stores none of this, and your videos and captions never go through it.</li>
   <li>The access tokens are encrypted with a key held in the Android Keystore.</li>
   <li>The finished video, its caption and your posting choices go straight from your device to TikTok, over HTTPS, and only after you confirm that post.</li>
-  <li>Disconnecting deletes the tokens and account details from your device and asks TikTok to cancel Mjudio's access. Please disconnect before removing the app.</li>
+  <li>Disconnecting deletes the tokens and account details from your device and asks TikTok, through the relay, to cancel Mjudio's access. Please disconnect before removing the app.</li>
   <li>Posting to YouTube is not available yet.</li>
 </ul>
 <p><strong>Sharing.</strong> When you share a video, Android hands it to the app you choose. That app's privacy policy then applies.</p>
