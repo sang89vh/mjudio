@@ -734,7 +734,6 @@ marks what needs that version.</p>
   <tr><td><code>GET</code>, <code>PATCH /v1/quick-post</code></td><td>The Quick Post template of this Mac: <code>{templateID?, useLookOfProjectID?, aspectRatio?, resolution?, frameRate?}</code></td></tr>
   <tr><td><code>POST /v1/exports/{id}/vertical</code></td><td>A 9:16 copy of a finished export → one job. Not counted as a daily export</td></tr>
   <tr><td><code>GET /v1/exports/{id}/caption</code></td><td>A caption for the post, as text</td></tr>
-  <tr><td><code>GET /v1/schedule</code></td><td>What Auto Schedule will post next, and how the last posts went. Read only</td></tr>
 </table>
 </div>
 
@@ -839,8 +838,7 @@ not fail, it renders without them, and the job reports
   <li><strong>No fine-grained design.</strong> The position and size of layers, keyframes and
   scenes are not exposed. Build the look once as a template inside the app, then apply it
   by <code>templateID</code> — that is the intended workflow, not a workaround.</li>
-  <li><strong>No posting.</strong> A script can read what Auto Schedule will post, but it cannot
-  turn a schedule on or post anything to YouTube or TikTok.</li>
+  <li><strong>No posting.</strong> A script cannot post anything to YouTube or TikTok.</li>
   <li><strong>No purchases</strong>, and nothing that would open a file panel.</li>
   <li><strong>No webhooks.</strong> Export progress is polled.</li>
 </ul>
